@@ -1,0 +1,82 @@
+.learner-hero {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(200px, .72fr);
+  gap: clamp(18px, 4vw, 54px);
+  align-items: center;
+  padding: clamp(20px, 3vw, 40px);
+  color: #fff;
+  background: radial-gradient(ellipse at 92% 28%, #695298, transparent 72%), #33224f;
+  border-radius: 16px;
+}
+.learner-hero-copy > h2 {
+  max-width: 16ch;
+  font-size: clamp(34px, 4vw, 56px);
+  line-height: 1.01;
+  letter-spacing: -.065em;
+  font-weight: 800;
+}
+.learner-hero-copy > p { color: #ece3f5; margin: 13px 0 17px; font-size: 15px; line-height: 1.5; max-width: 46ch; }
+.learner-hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.learner-hero-actions .mantine-Button-root { color: #503489; }
+.learner-hero-actions > span { display: inline-flex; align-items: center; gap: 5px; color: #ede6f7; font-size: 13px; }
+.learner-hero-preview .school-slide { box-shadow: 0 12px 30px #1a10255e; }
+
+.deck-viewer { overflow: hidden; border: 1px solid var(--line, #e9e5eb); border-radius: 15px; background: white; }
+.deck-viewer .canvas-title { display: flex; align-items: center; gap: 10px; }
+.deck-viewer .canvas-title h2 { margin: 0; font-size: 16px; line-height: 1.2; }
+.deck-viewer .canvas-title div > span { display: block; color: var(--muted, #676270); font-size: 12px; }
+.deck-viewer .panel-icon { width: 34px; height: 34px; border-radius: 9px; background: #f2edfc; color: #583cbd; display: grid; place-items: center; }
+.deck-order > button { flex-shrink: 0; }
+.deck-header, .deck-footer { flex-wrap: wrap; }
+.deck-stage .school-slide { max-width: 900px; }
+.deck-header, .deck-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; }
+.deck-layout { display: grid; grid-template-columns: minmax(124px, .36fr) minmax(0, 1fr); border-block: 1px solid var(--line, #e9e5eb); align-items: stretch; }
+.deck-outline { padding: 9px; border-right: 1px solid var(--line, #e9e5eb); background: #fdfbfe; display: grid; overflow-y: auto; max-height: 450px; align-content: start; gap: 5px; }
+.slide-link { display: flex; align-items: flex-start; width: 100%; gap: 7px; border: 1px solid transparent; background: transparent; text-align: left; border-radius: 8px; color: var(--ink, #231e30); padding: 8px 5px; min-width: 0; }
+.slide-link:hover { background: #f7f2fd; }
+.slide-link.selected { background: #f0e9fb; border-color: #ded1f4; }
+.slide-link strong, .slide-link small { display: block; }
+.slide-link strong { font-size: 12px; line-height: 1.2; text-transform: capitalize; }
+.slide-link small { color: var(--muted, #676270); font-size: 11.5px; line-height: 1.3; margin-top: 2px; overflow-wrap: anywhere; }
+.outline-swatch { display: grid; place-items: center; flex-shrink: 0; background: #dcd1f7; color: #51378b; border-radius: 5px; width: 22px; height: 22px; font-size: 11px; font-weight: 750; }
+.outline-swatch--evidence { background: #cbe6d8; color: #235d42; }
+.outline-swatch--recommendation { background: #fde4c1; color: #704c20; }
+.deck-stage { min-width: 0; padding: clamp(10px, 2vw, 25px); display: grid; place-items: center; background-color: #f4f0fa; background-image: radial-gradient(#d9cce8 1px, transparent 1px); background-size: 16px 16px; }
+.school-slide {
+  position: relative; isolation: isolate; overflow: hidden; container-type: inline-size;
+  display: flex; flex-direction: column; justify-content: center; aspect-ratio: 16 / 9;
+  width: 100%; background: #ded3f6; border: 1px solid #b9a7d652; border-radius: 9px;
+  color: #28203b; padding: 6%;
+}
+.school-slide--evidence { background: #d9ebdf; border-color: #99baa971; color: #1f3d2d; }
+.school-slide--recommendation { background: #f9e8d0; border-color: #dfbb8390; color: #41301d; }
+.school-slide .slide-label { margin-bottom: 3cqw; font-size: 2.9cqw; line-height: 1; font-weight: 790; letter-spacing: .095em; text-transform: uppercase; }
+.school-slide h2 { font-size: var(--rr-slide-title-size, 7.8cqw); line-height: 1.02; font-weight: 820; margin: 0; letter-spacing: -.055em; overflow-wrap: anywhere; }
+.school-slide p { margin: 3cqw 0 0; font-size: var(--rr-slide-body-size, 3.05cqw); line-height: 1.34; font-weight: 570; white-space: pre-line; overflow-wrap: anywhere; }
+.school-slide--claim h2, .school-slide--claim p { max-width: 78%; }
+.slide-decoration { position: absolute; z-index: -1; right: -3%; bottom: -21%; width: 43%; aspect-ratio: 1; border-radius: 50%; border: 2cqw solid #8d70c146; background: #aa90d221; transform: rotate(-25deg); }
+.slide-decoration i { position: absolute; display: block; width: 64%; height: 64%; border: 1.7cqw solid #9977c84a; border-radius: 50%; inset: 18%; }
+.slide-decoration i:nth-child(2) { inset: 29%; width: 42%; height: 42%; }
+.slide-decoration i:nth-child(3) { inset: 37%; width: 26%; height: 26%; }
+.school-slide--evidence .slide-decoration { filter: hue-rotate(240deg); opacity: .55; }
+.school-slide--recommendation .slide-decoration { filter: hue-rotate(100deg); opacity: .5; }
+
+.deck-footer { color: var(--muted, #676270); font-size: 12px; padding-block: 9px; }
+.deck-footer > span:first-child { display: inline-flex; align-items: center; gap: 6px; }
+.deck-order { display: flex; gap: 2px; }
+.deck-fields { display: grid; gap: 10px; padding: 14px 16px 17px; border-top: 1px solid var(--line, #e9e5eb); }
+.deck-notes { padding: 12px 16px; border-top: 1px solid var(--line, #e9e5eb); color: var(--muted, #676270); font-size: 14px; }
+.deck-notes summary { font-weight: 650; cursor: pointer; }
+.deck-notes p { white-space: pre-wrap; margin-top: 6px; }
+.present-deck { display: grid; gap: 12px; }
+.present-controls { display: flex; justify-content: center; align-items: center; gap: 10px; }
+
+@media (max-width: 660px) {
+  .learner-hero { grid-template-columns: 1fr; gap: 16px; }
+  .learner-hero-preview .school-slide { max-width: 440px; }
+  .deck-layout { grid-template-columns: 1fr; }
+  .deck-outline { grid-template-columns: repeat(auto-fit, minmax(95px, 1fr)); border-right: 0; border-bottom: 1px solid var(--line, #e9e5eb); }
+  .slide-link { align-items: center; }
+  .slide-link small { display: none; }
+}

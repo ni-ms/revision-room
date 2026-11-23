@@ -1,0 +1,10 @@
+.review-form-button { align-self: flex-end; }
+.review-team-resources { margin-top: 16px; }
+.review-checklist { padding-left: 1.4rem; margin-block: 0; font-size: 14px; overflow-wrap: anywhere; }
+.review-checklist li + li { margin-top: 6px; }
+.review-invite-input { flex: 1 1 240px; }
+.review-enrollment-card { flex-wrap: wrap; }
+.review-enrollment-card > div:first-child { flex: 1 1 240px; }
+.review-enrollment-card > button { flex-shrink: 0; }
+.hero-lesson-summary > div > span { display: flex; justify-content: space-between; gap: 8px; flex-grow: 1; flex-wrap: wrap; }
+.hero-lesson-summary > div > span > small { white-space: normal; }
