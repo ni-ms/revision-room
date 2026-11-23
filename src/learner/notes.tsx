@@ -1,6 +1,28 @@
 import { useCallback, useEffect, useMemo } from 'react'
 import { useYjsField } from 'deepspace'
 
+function changeStart(before: string, after: string) {
+  const last = Math.min(before.length, after.length)
+  let start = 0
+  while (start < last && before[start] === after[start]) start += 1
+  const split = start > 0 && /[\uD800-\uDBFF]/.test(before[start - 1])
+  return split ? start - 1 : start
+}
+
+function changeEnd(before: string, after: string, start: number) {
+  let oldEnd = before.length
+  let newEnd = after.length
+  while (oldEnd > start && newEnd > start && before[oldEnd - 1] === after[newEnd - 1]) {
+    oldEnd -= 1
+    newEnd -= 1
+  }
+  if (oldEnd < before.length && /[\uDC00-\uDFFF]/.test(before[oldEnd])) {
+    oldEnd += 1
+    newEnd += 1
+  }
+  return { oldEnd, newEnd }
+}
+
 export function useCollaborativeText(collection: string, recordId: string, fieldName: string) {
   const { doc, synced, canWrite } = useYjsField(collection, recordId, fieldName)
   const yText = useMemo(() => doc.getText(fieldName), [doc, fieldName])
@@ -8,20 +30,9 @@ export function useCollaborativeText(collection: string, recordId: string, field
 
   const edit = useCallback((value: string) => {
     if (!synced || !canWrite || value === text) return
-    // Apply only the changed range so simultaneous edits elsewhere in the Y.Text survive.
-    let start = 0
-    while (start < text.length && start < value.length && text[start] === value[start]) start += 1
-    if (start > 0 && /[\uD800-\uDBFF]/.test(text[start - 1])) start -= 1
-    let oldEnd = text.length
-    let newEnd = value.length
-    while (oldEnd > start && newEnd > start && text[oldEnd - 1] === value[newEnd - 1]) {
-      oldEnd -= 1
-      newEnd -= 1
-    }
-    if (oldEnd < text.length && /[\uDC00-\uDFFF]/.test(text[oldEnd])) {
-      oldEnd += 1
-      newEnd += 1
-    }
+    // Keep simultaneous edits in the unchanged ranges of the shared Y.Text.
+    const start = changeStart(text, value)
+    const { oldEnd, newEnd } = changeEnd(text, value, start)
     doc.transact(() => {
       if (oldEnd > start) yText.delete(start, oldEnd - start)
       if (newEnd > start) yText.insert(start, value.slice(start, newEnd))

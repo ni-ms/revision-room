@@ -45,12 +45,5 @@ export {
   DialogContent, DialogHeader, DialogFooter, DialogTitle, DialogDescription,
 } from './Dialog'
 export { Modal, ConfirmModal } from './Modal'
-export {
-  DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem,
-  DropdownMenuCheckboxItem, DropdownMenuRadioItem, DropdownMenuLabel,
-  DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuGroup,
-  DropdownMenuPortal, DropdownMenuSub, DropdownMenuSubContent,
-  DropdownMenuSubTrigger, DropdownMenuRadioGroup,
-} from './DropdownMenu'
 export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from './Tooltip'
 export { Popover, PopoverTrigger, PopoverContent, PopoverClose } from './Popover'

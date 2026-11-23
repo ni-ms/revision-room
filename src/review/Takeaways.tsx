@@ -1,11 +1,11 @@
-import { Button, Group, Loader, Modal, NativeSelect, Stack, Text } from '@mantine/core'
+import { Group, Loader, Modal, NativeSelect, Stack, Text } from '@mantine/core'
 import { useQuery } from 'deepspace'
 import { BookOpen, ClipboardCheck, MessageSquare, Presentation } from 'lucide-react'
 import { useState } from 'react'
 import { DeckViewer, PresentDeck } from '../learner/deck'
 import { AudioFeedback, ReviewedExport } from '../providers/controls'
 import type { Submission, Workspace } from '../shared'
-import type { Feedback } from './InstructorReview'
+import type { Feedback } from './types'
 import { dateTime, FormError, Panel } from './ui'
 
 export function Takeaways({ workspace }: { workspace: Workspace }) {

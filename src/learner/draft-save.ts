@@ -1,48 +1,52 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { call } from '../client'
-import type { Slide } from '../shared'
+import type { RoomRef, Slide } from '../shared'
 
 type Patch = Partial<Pick<Slide, 'title' | 'body'>>
+type Preview = Record<string, Patch>
+
+function clearPreview(current: Preview, slideId: string, remaining?: Patch) {
+  if (remaining) return { ...current, [slideId]: remaining }
+  const next = { ...current }
+  delete next[slideId]
+  return next
+}
+
+async function savePending(room: RoomRef, pending: Map<string, Patch>, onSaved: (slideId: string, remaining?: Patch) => void) {
+  for (const [slideId, patch] of pending) {
+    pending.delete(slideId)
+    try {
+      await call('draft-slide-save', { ...room, slideId, ...patch })
+    } catch (failure) {
+      pending.set(slideId, { ...patch, ...pending.get(slideId) })
+      throw failure
+    }
+    onSaved(slideId, pending.get(slideId))
+  }
+}
 
 export function useSlideEdits(assignmentId: string, teamId: string) {
   const pending = useRef(new Map<string, Patch>())
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const inFlight = useRef<Promise<void> | null>(null)
-  const [preview, setPreview] = useState<Record<string, Patch>>({})
+  const [preview, setPreview] = useState<Preview>({})
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
   const flush = useCallback((): Promise<void> => {
-    if (timer.current) {
-      clearTimeout(timer.current)
-      timer.current = null
-    }
+    if (timer.current) clearTimeout(timer.current)
+    timer.current = null
     if (inFlight.current) return inFlight.current
     if (!pending.current.size) return Promise.resolve()
 
-    const drain = async () => {
-      setSaving(true)
-      setError(null)
-      for (const [slideId, patch] of pending.current) {
-        pending.current.delete(slideId)
-        try {
-          await call('draft-slide-save', { assignmentId, teamId, slideId, ...patch })
-        } catch (failure) {
-          pending.current.set(slideId, { ...patch, ...pending.current.get(slideId) })
-          const message = failure instanceof Error ? failure.message : 'Your changes could not be saved.'
-          setError(message)
-          throw failure
-        }
-        setPreview((current) => {
-          const remaining = pending.current.get(slideId)
-          if (remaining) return { ...current, [slideId]: remaining }
-          const next = { ...current }
-          delete next[slideId]
-          return next
-        })
-      }
-    }
-    inFlight.current = drain().finally(() => {
+    setSaving(true)
+    setError(null)
+    inFlight.current = savePending({ assignmentId, teamId }, pending.current, (id, remaining) => {
+      setPreview((current) => clearPreview(current, id, remaining))
+    }).catch((failure: unknown) => {
+      setError(failure instanceof Error ? failure.message : 'Your changes could not be saved.')
+      throw failure
+    }).finally(() => {
       inFlight.current = null
       setSaving(false)
     })
@@ -50,8 +54,7 @@ export function useSlideEdits(assignmentId: string, teamId: string) {
   }, [assignmentId, teamId])
 
   function edit(slideId: string, field: keyof Patch, value: string) {
-    const patch = { ...pending.current.get(slideId), [field]: value }
-    pending.current.set(slideId, patch)
+    pending.current.set(slideId, { ...pending.current.get(slideId), [field]: value })
     setPreview((current) => ({ ...current, [slideId]: { ...current[slideId], [field]: value } }))
     if (timer.current) clearTimeout(timer.current)
     timer.current = setTimeout(() => { void flush().catch(() => undefined) }, 420)

@@ -40,6 +40,13 @@ npx deepspace add --list   # list optional features (messaging, etc.)
 npx deepspace add <feature>
 ```
 
+## Code quality
+
+With the [Qlty CLI](https://docs.qlty.sh/cli/quickstart) on `PATH`, run
+`npm run quality` for Qlty's ESLint checks and TypeScript. Use
+`qlty smells --all` to inspect duplication and complexity. The Qlty ESLint
+plugin uses the project's `package.json` and lockfile.
+
 ## Revision Room
 
 `worker.ts` assembles DeepSpace authentication, team-scoped sockets, server

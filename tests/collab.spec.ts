@@ -18,3 +18,18 @@ test('signing out of one workspace session leaves the other signed in', async ({
   await teammate.page.reload()
   await expect(teammateAccount).toBeVisible()
 })
+
+test('the authenticated teaching materials action is registered', async ({ users }) => {
+  const [learner] = await users(1)
+  const tokenResponse = await learner.page.request.post('/api/auth/token', { headers: { 'Content-Type': 'application/json' } })
+  expect(tokenResponse.ok()).toBe(true)
+  const { token } = await tokenResponse.json() as { token: string }
+  expect(token).toBeTruthy()
+
+  const materials = await learner.page.request.post('/api/actions/materials.list', {
+    headers: { Authorization: `Bearer ${token}` },
+    data: { assignmentId: crypto.randomUUID() },
+  })
+  expect(materials.status()).toBe(404)
+  expect(await materials.json()).toMatchObject({ success: false, error: 'This assignment is unavailable.' })
+})

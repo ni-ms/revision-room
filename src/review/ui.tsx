@@ -1,6 +1,6 @@
 import { Alert } from '@mantine/core'
 import { CircleAlert, type LucideIcon } from 'lucide-react'
-import { useState, type ReactNode } from 'react'
+import { useCallback, useState, type ReactNode } from 'react'
 import type { DraftProgress } from '../shared'
 
 const stages: Record<DraftProgress, string> = { planning: 'Planning', drafting: 'Drafting', submitted: 'Submitted', revising: 'Revising' }
@@ -28,7 +28,7 @@ export function FormError({ error }: { error: string | null }) {
 export function useRequest() {
   const [pending, setPending] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  async function run<T>(request: () => Promise<T>): Promise<T | undefined> {
+  const run = useCallback(async <T,>(request: () => Promise<T>): Promise<T | undefined> => {
     setPending(true)
     setError(null)
     try {
@@ -39,7 +39,7 @@ export function useRequest() {
     } finally {
       setPending(false)
     }
-  }
+  }, [])
   return { pending, error, run }
 }
 

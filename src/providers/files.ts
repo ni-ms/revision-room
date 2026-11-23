@@ -4,8 +4,8 @@ import { bodyLimit } from 'hono/body-limit'
 import { z } from 'zod'
 import type { AppContext, Env } from '../../worker'
 import { deckHtml } from '../learner/deck-export'
-import { central, id, internalOperation, parse, RequestError, requireClass, requireWorkspace, roomRef, type ActionContext, type Handler } from '../server/domain'
-import { resolveAuth } from '../server/http-routes'
+import { central, id, internalOperation, parse, RequestError, requireClass, requireWorkspace, roomRef, type ActionContext } from '../server/domain'
+import { resolveAuth } from '../server/auth-routes'
 import type { Assignment, Submission } from '../shared'
 import { consume } from './ledger'
 import { loadScopedSubmission } from './scoped'
@@ -39,7 +39,7 @@ async function materialAccess(ctx: ActionContext, scope: z.infer<typeof material
   await requireClass(ctx.env, ctx.userId, assignment.classId, instructor ? 'instructor' : undefined)
 }
 
-export const listMaterials: Handler = async (ctx) => {
+export async function listMaterials(ctx: ActionContext) {
   const scope = parse(materialScope, ctx.params)
   await materialAccess(ctx, scope)
   const materials = await central(ctx.env, ctx.userId).list<Material>('materials', { assignmentId: scope.assignmentId })
@@ -103,85 +103,88 @@ async function storeExport(ctx: ActionContext, key: string, name: string, html: 
   return asDownload(await files.download(stored), name)
 }
 
+function fileRoute(handle: (c: Context<AppContext>) => Promise<Response>) {
+  return async (c: Context<AppContext>): Promise<Response> => {
+    try {
+      return await handle(c)
+    } catch (error) {
+      return fileError(c, error)
+    }
+  }
+}
+
+async function readUpload(c: Context<AppContext>): Promise<File> {
+  const form = await c.req.formData()
+  const file = form.get('file')
+  if (!(file instanceof File) || file.size === 0) throw new RequestError('Choose a nonempty file to upload.')
+  if (file.size > MAX_MATERIAL_BYTES) throw new RequestError('Choose a file no larger than 8 MB.', 413)
+  return file
+}
+
+async function uploadMaterial(c: Context<AppContext>): Promise<Response> {
+  const scope = parse(materialScope, c.req.query())
+  const ctx = await authContext(c, scope)
+  await materialAccess(ctx, scope, true)
+  const files = vault(c.env)
+  const file = await readUpload(c)
+  if (await consume(c.env, 'material-upload', ctx.userId) !== 'reserved') {
+    throw new RequestError('The daily material upload limit has been reached. Try tomorrow.', 429)
+  }
+  const materialId = crypto.randomUUID()
+  const name = cleanName(file.name)
+  const { key } = await files.upload(new Blob([file], { type: 'application/octet-stream' }), {
+    key: `revision-room/materials/${scope.assignmentId}/${materialId}.bin`,
+  })
+  try {
+    await central(c.env, ctx.userId).create('materials', materialId, {
+      assignmentId: scope.assignmentId,
+      teamId: scope.teamId ?? null,
+      name,
+      key,
+      size: file.size,
+      uploadedAt: new Date().toISOString(),
+    } satisfies Material)
+  } catch (error) {
+    await files.delete(key).catch(() => undefined)
+    throw error
+  }
+  return c.json({ id: materialId, name }, 201)
+}
+
+async function downloadMaterial(c: Context<AppContext>): Promise<Response> {
+  const ctx = await authContext(c, {})
+  const materialId = parse(id, c.req.param('id'))
+  const material = await central(c.env, ctx.userId).get<Material>('materials', materialId)
+  if (!material) throw new RequestError('This teaching material is unavailable.', 404)
+  await materialAccess(ctx, material)
+  return asDownload(await vault(c.env).download(material.key), material.name)
+}
+
+async function exportSubmission(c: Context<AppContext>): Promise<Response> {
+  const ctx = await authContext(c, c.req.param())
+  const { ref, workspace, submission } = await loadScopedSubmission(ctx)
+  const key = `revision-room/exports/${ref.assignmentId}/${ref.teamId}/${ref.submissionId}.bin`
+  const html = deckHtml(submission.slides, workspace.assignment.title, submission.version)
+  const name = `${cleanName(workspace.assignment.title).slice(0, 130)} - version ${submission.version}.html`
+  return storeExport(ctx, key, name, html)
+}
+
+async function exportDraft(c: Context<AppContext>): Promise<Response> {
+  const ctx = await authContext(c, c.req.param())
+  const ref = parse(roomRef, ctx.params)
+  const { assignment, scopeId } = await requireWorkspace(c.env, ctx.userId, ref, 'learner')
+  const { slides } = await internalOperation<Pick<Submission, 'slides'>>(ctx, scopeId, 'draft-export', {})
+  const key = `revision-room/exports/${ref.assignmentId}/${ref.teamId}/draft.bin`
+  const name = `${cleanName(assignment.title).slice(0, 130)} - draft.html`
+  return storeExport(ctx, key, name, deckHtml(slides, assignment.title))
+}
+
 export function registerProviderFileRoutes(app: Hono<AppContext>): void {
   app.post('/api/revision/materials', bodyLimit({
     maxSize: MAX_MATERIAL_BYTES + 64 * 1024,
     onError: (c) => c.json({ error: 'Choose a file no larger than 8 MB.' }, 413),
-  }), async (c) => {
-    try {
-      const scope = parse(materialScope, c.req.query())
-      const ctx = await authContext(c, scope)
-      await materialAccess(ctx, scope, true)
-      const files = vault(c.env)
-      const form = await c.req.formData()
-      const file = form.get('file')
-      if (!(file instanceof File) || file.size === 0) throw new RequestError('Choose a nonempty file to upload.')
-      if (file.size > MAX_MATERIAL_BYTES) throw new RequestError('Choose a file no larger than 8 MB.', 413)
-      if (await consume(c.env, 'material-upload', ctx.userId) !== 'reserved') {
-        throw new RequestError('The daily material upload limit has been reached. Try tomorrow.', 429)
-      }
-      const materialId = crypto.randomUUID()
-      const name = cleanName(file.name)
-      const { key } = await files.upload(new Blob([file], { type: 'application/octet-stream' }), {
-        key: `revision-room/materials/${scope.assignmentId}/${materialId}.bin`,
-      })
-      try {
-        await central(c.env, ctx.userId).create('materials', materialId, {
-          assignmentId: scope.assignmentId,
-          teamId: scope.teamId ?? null,
-          name,
-          key,
-          size: file.size,
-          uploadedAt: new Date().toISOString(),
-        } satisfies Material)
-      } catch (error) {
-        await files.delete(key).catch(() => undefined)
-        throw error
-      }
-      return c.json({ id: materialId, name }, 201)
-    } catch (error) {
-      return fileError(c, error)
-    }
-  })
-
-  app.get('/api/revision/materials/:id', async (c) => {
-    try {
-      const ctx = await authContext(c, {})
-      const materialId = parse(id, c.req.param('id'))
-      const material = await central(c.env, ctx.userId).get<Material>('materials', materialId)
-      if (!material) throw new RequestError('This teaching material is unavailable.', 404)
-      await materialAccess(ctx, material)
-      return asDownload(await vault(c.env).download(material.key), material.name)
-    } catch (error) {
-      return fileError(c, error)
-    }
-  })
-
-  app.post('/api/revision/exports/:assignmentId/:teamId/:submissionId', async (c) => {
-    try {
-      const ctx = await authContext(c, c.req.param())
-      const { ref, workspace, submission } = await loadScopedSubmission(ctx)
-      const key = `revision-room/exports/${ref.assignmentId}/${ref.teamId}/${ref.submissionId}.bin`
-      const html = deckHtml(submission.slides, workspace.assignment.title, submission.version)
-      const name = `${cleanName(workspace.assignment.title).slice(0, 130)} - version ${submission.version}.html`
-      return await storeExport(ctx, key, name, html)
-    } catch (error) {
-      return fileError(c, error)
-    }
-  })
-
-  app.post('/api/revision/exports/:assignmentId/:teamId', async (c) => {
-    try {
-      const ctx = await authContext(c, c.req.param())
-      const ref = parse(roomRef, ctx.params)
-      const { assignment, scopeId } = await requireWorkspace(c.env, ctx.userId, ref, 'learner')
-      const { slides } = await internalOperation<Pick<Submission, 'slides'>>(ctx, scopeId, 'draft-export', {})
-      const key = `revision-room/exports/${ref.assignmentId}/${ref.teamId}/draft.bin`
-      const name = `${cleanName(assignment.title).slice(0, 130)} - draft.html`
-      return await storeExport(ctx, key, name, deckHtml(slides, assignment.title))
-    } catch (error) {
-      return fileError(c, error)
-    }
-  })
-
+  }), fileRoute(uploadMaterial))
+  app.get('/api/revision/materials/:id', fileRoute(downloadMaterial))
+  app.post('/api/revision/exports/:assignmentId/:teamId/:submissionId', fileRoute(exportSubmission))
+  app.post('/api/revision/exports/:assignmentId/:teamId', fileRoute(exportDraft))
 }
