@@ -16,5 +16,6 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src", "worker.ts"]
+  "include": ["src", "worker.ts", "tests/unit", "tests/support"],
+  "exclude": ["tests/unit/build/prerender.test.ts", "tests/unit/providers/jobs/ledger.test.ts"]
 }

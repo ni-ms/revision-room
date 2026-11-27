@@ -13,4 +13,6 @@ A learner edits a team draft, submits a version, and receives instructor feedbac
 
 Run `npm run validate` to type-check the app and enforce the 85% whole-app branch coverage threshold. The report includes application files that the tests never import. Use `npm run test:unit` during development or `npm run test:coverage` to see the per-file breakdown.
 
-UI tests exercise React components in jsdom. Worker tests use in-memory records and stub external provider calls. The quota and lease tests in `tests/unit` run the ledger’s SQL against SQLite. Run `npm test` for browser smoke and API checks, or `npx deepspace test run all` to include collaboration checks with two usable test accounts.
+Unit tests live under `tests/unit/<feature>/`. The learner, review, and server folders follow the same boundaries as `src/`. Shared fixtures live in `tests/support/`. The three Playwright suites and their runner configuration live directly under `tests/`.
+
+UI tests exercise React components in jsdom. Worker tests use in-memory records and stub external provider calls. The quota and lease tests in `tests/unit/providers/jobs` run the ledger’s SQL against SQLite. Run `npm test` for browser smoke and API checks, or `npx deepspace test run all` to include collaboration checks with two usable test accounts.
