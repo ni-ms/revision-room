@@ -1,9 +1,9 @@
 import { Button, Modal, NativeSelect, SimpleGrid, Stack, Text, Textarea, TextInput } from '@mantine/core'
 import type { FormEvent, ReactNode } from 'react'
-import { call } from '../client'
-import type { Assignment, Classroom } from '../shared'
+import { call } from '../../client'
+import type { Assignment, Classroom } from '../../shared'
 import { templateOptions } from './DeskSections'
-import { FormError, formText, useRequest } from './ui'
+import { FormError, formText, useRequest } from '../ui'
 
 const dialogTitles = { class: 'New class', team: 'New team', assignment: 'New assignment', edit: 'Edit assignment' }
 export type DeskDialogKind = keyof typeof dialogTitles

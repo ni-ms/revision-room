@@ -3,9 +3,9 @@ import { fireEvent, screen, within } from '@testing-library/react'
 import { beforeEach, expect, it, vi } from 'vitest'
 import { renderApp } from '../../support/render'
 import { workspace } from '../../support/workspace'
-import { InstructorReview } from '@/review/InstructorReview'
-import { Takeaways } from '@/review/Takeaways'
-import { TeamQuestions } from '@/review/TeamQuestions'
+import { InstructorReview } from '@/review/feedback/InstructorReview'
+import { Takeaways } from '@/review/feedback/Takeaways'
+import { TeamQuestions } from '@/review/classroom/TeamQuestions'
 
 const sdk = vi.hoisted(() => ({
   call: vi.fn(),

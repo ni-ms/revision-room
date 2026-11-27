@@ -1,8 +1,8 @@
-import type { Env } from '../../worker'
-import type { Invitation } from '../providers/enrollment/invitations'
-import type { Team } from '../shared'
-import { loadInvitation } from './core-actions'
-import { membershipId, RequestError, type Membership } from './domain'
+import type { Env } from '../../../worker'
+import type { Invitation } from '../../providers/enrollment/invitations'
+import type { Team } from '../../shared'
+import { loadInvitation } from '../core-actions'
+import { membershipId, RequestError, type Membership } from '../domain'
 import type { EnrollLearner, RecordStore } from './room-operations'
 
 async function claimPaidSeat(store: RecordStore, userId: string, invite: Invitation, verifiedProductId: EnrollLearner['verifiedProductId']) {

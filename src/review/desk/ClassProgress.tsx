@@ -1,11 +1,11 @@
-import { errorMessage } from '../lib/error-message'
+import { errorMessage } from '../../lib/error-message'
 import { Badge, Button } from '@mantine/core'
 import { ArrowRight, Users } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { call } from '../client'
-import type { DraftProgress, RoomRef, Team } from '../shared'
-import { pollReviewData } from './poll'
-import { FormError, Panel, progressLabel } from './ui'
+import { call } from '../../client'
+import type { DraftProgress, RoomRef, Team } from '../../shared'
+import { pollReviewData } from '../poll'
+import { FormError, Panel, progressLabel } from '../ui'
 
 type TeamStatus = { teamId: string; teamName: string; progress: DraftProgress; latestVersion: number | null; reviewed: boolean }
 type ListedTeam = Pick<TeamStatus, 'teamId' | 'teamName'> & Partial<TeamStatus>

@@ -1,12 +1,12 @@
 import { Button, NativeSelect } from '@mantine/core'
 import { BookOpen, ClipboardCheck, FileText, Plus, Users } from 'lucide-react'
 import { useState } from 'react'
-import { InvitePanel, MaterialsPanel } from '../providers/controls'
-import type { Assignment, Classroom, Dashboard, RoomRef, Team } from '../shared'
+import { InvitePanel, MaterialsPanel } from '../../providers/controls'
+import type { Assignment, Classroom, Dashboard, RoomRef, Team } from '../../shared'
 import { ClassProgress } from './ClassProgress'
 import { DeskDialog, type DeskDialogKind } from './DeskForms'
 import { AssignmentHero, AssignmentPicker } from './DeskSections'
-import { Panel } from './ui'
+import { Panel } from '../ui'
 
 type DeskProps = {
   dashboard: Dashboard

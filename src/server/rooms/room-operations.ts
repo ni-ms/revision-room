@@ -1,5 +1,5 @@
-import type { DraftProgress, TemplateId } from '../shared'
-import type { records } from './domain'
+import type { DraftProgress, TemplateId } from '../../shared'
+import type { records } from '../domain'
 
 export type RecordStore = ReturnType<typeof records>
 

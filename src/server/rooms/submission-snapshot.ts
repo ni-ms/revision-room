@@ -1,6 +1,6 @@
 import * as Y from 'yjs'
-import type { Draft, Slide, Submission } from '../shared'
-import { RequestError } from './domain'
+import type { Draft, Slide, Submission } from '../../shared'
+import { RequestError } from '../domain'
 import type { RecordStore, SubmitDraft } from './room-operations'
 
 function readNotes(sql: SqlStorage, collection: string, id: string, field: string) {

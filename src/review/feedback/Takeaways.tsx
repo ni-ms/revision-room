@@ -2,10 +2,10 @@ import { Group, Loader, Modal, NativeSelect, Stack, Text } from '@mantine/core'
 import { useQuery } from 'deepspace'
 import { BookOpen, ClipboardCheck, MessageSquare, Presentation } from 'lucide-react'
 import { useState } from 'react'
-import { DeckViewer, PresentDeck } from '../learner/slides/deck'
-import { AudioFeedback, ReviewedExport } from '../providers/controls'
-import type { Feedback, Submission, Workspace } from '../shared'
-import { dateTime, FormError, Panel } from './ui'
+import { DeckViewer, PresentDeck } from '../../learner/slides/deck'
+import { AudioFeedback, ReviewedExport } from '../../providers/controls'
+import type { Feedback, Submission, Workspace } from '../../shared'
+import { dateTime, FormError, Panel } from '../ui'
 
 export function Takeaways({ workspace }: { workspace: Workspace }) {
   const submissions = useQuery<Omit<Submission, 'id'>>('submissions', { orderBy: 'version', orderDir: 'desc' })

@@ -1,7 +1,7 @@
 import { Button } from '@mantine/core'
 import { BookOpen, CalendarDays, FileText, Layers3, Pencil, type LucideIcon } from 'lucide-react'
-import type { Assignment } from '../shared'
-import { dateTime } from './ui'
+import type { Assignment } from '../../shared'
+import { dateTime } from '../ui'
 
 export const templateOptions = [
   { value: 'research', label: 'Research presentation' },

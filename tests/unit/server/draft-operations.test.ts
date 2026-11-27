@@ -1,7 +1,7 @@
 import type { Draft } from '@/shared'
 import { expect, it, vi } from 'vitest'
-import { runDraftOperation } from '@/server/draft-operations'
-import type { DraftCommand, RecordStore } from '@/server/room-operations'
+import { runDraftOperation } from '@/server/rooms/draft-operations'
+import type { DraftCommand, RecordStore } from '@/server/rooms/room-operations'
 
 vi.mock('deepspace/worker', () => ({ RECORD_NOT_FOUND: 'missing' }))
 

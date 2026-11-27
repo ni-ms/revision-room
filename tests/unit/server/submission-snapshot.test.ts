@@ -1,8 +1,8 @@
 import type { Draft } from '@/shared'
 import { expect, it, vi } from 'vitest'
 import * as Y from 'yjs'
-import type { RecordStore, SubmitDraft } from '@/server/room-operations'
-import { submitSnapshot } from '@/server/submission-snapshot'
+import type { RecordStore, SubmitDraft } from '@/server/rooms/room-operations'
+import { submitSnapshot } from '@/server/rooms/submission-snapshot'
 
 vi.mock('deepspace/worker', () => ({ RECORD_NOT_FOUND: 'missing' }))
 

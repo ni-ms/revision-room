@@ -2,13 +2,13 @@ import { Badge, Button, Group, Loader, Modal, Stack, Text, Textarea } from '@man
 import { useQuery } from 'deepspace'
 import { BookOpen, Check, Clock3, Layers3, MessageSquare, Send } from 'lucide-react'
 import { useState } from 'react'
-import { call } from '../client'
-import { DeckViewer, PresentDeck } from '../learner/slides/deck'
-import { AudioFeedback, MaterialsPanel } from '../providers/controls'
-import type { Feedback, SubmissionRef, DraftProgress, Submission, Workspace } from '../shared'
+import { call } from '../../client'
+import { DeckViewer, PresentDeck } from '../../learner/slides/deck'
+import { AudioFeedback, MaterialsPanel } from '../../providers/controls'
+import type { Feedback, SubmissionRef, DraftProgress, Submission, Workspace } from '../../shared'
 import { PracticeChecklist } from './PracticeChecklist'
-import { TeamQuestions } from './TeamQuestions'
-import { dateTime, FormError, formText, Panel, progressLabel, useRequest } from './ui'
+import { TeamQuestions } from '../classroom/TeamQuestions'
+import { dateTime, FormError, formText, Panel, progressLabel, useRequest } from '../ui'
 
 export function InstructorReview({ workspace }: { workspace: Workspace }) {
   const submissions = useQuery<Omit<Submission, 'id'>>('submissions', { orderBy: 'version', orderDir: 'desc' })

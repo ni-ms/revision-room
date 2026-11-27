@@ -1,9 +1,9 @@
 import type { Context, Hono } from 'hono'
 import { authenticatedRoomRequest, type VerifyResult } from 'deepspace/worker'
-import type { AppContext, Env } from '../../worker'
-import type { RoomRef } from '../shared'
+import type { AppContext, Env } from '../../../worker'
+import type { RoomRef } from '../../shared'
 import { verifyAuthToken } from './auth-routes'
-import { appScope, RequestError, requireWorkspace, roomRef } from './domain'
+import { appScope, RequestError, requireWorkspace, roomRef } from '../domain'
 
 const isUpgrade = (c: Context<AppContext>) => c.req.header('Upgrade')?.toLowerCase() === 'websocket'
 

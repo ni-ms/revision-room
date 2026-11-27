@@ -1,11 +1,11 @@
-import type { Feedback, SubmissionRef } from '../shared'
-import { errorMessage } from '../lib/error-message'
+import type { Feedback, SubmissionRef } from '../../shared'
+import { errorMessage } from '../../lib/error-message'
 import { Button, Group, Stack, Text, Textarea } from '@mantine/core'
 import { ClipboardCheck, Sparkles } from 'lucide-react'
 import { useEffect, useState, type FormEvent } from 'react'
-import { call } from '../client'
-import { pollReviewData } from './poll'
-import { FormError, Panel, useRequest } from './ui'
+import { call } from '../../client'
+import { pollReviewData } from '../poll'
+import { FormError, Panel, useRequest } from '../ui'
 
 type PracticeJob = { status: 'queued' | 'running' | 'ready' | 'failed'; items: string[]; error?: string }
 const jobLabel: Record<PracticeJob['status'], string> = {

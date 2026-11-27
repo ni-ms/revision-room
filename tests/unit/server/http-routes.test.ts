@@ -2,9 +2,9 @@ import { Hono } from 'hono'
 import { beforeEach, expect, it, vi } from 'vitest'
 import type { AppContext } from '../../../worker'
 import { classRecords } from '../../support/records'
-import { registerActionRoutes } from '@/server/action-routes'
-import { registerAuthRoutes, registerPlatformProxyRoutes, registerStaticRoutes } from '@/server/http-routes'
-import { registerRealtimeRoutes } from '@/server/realtime-routes'
+import { registerActionRoutes } from '@/server/routes/action-routes'
+import { registerAuthRoutes, registerPlatformProxyRoutes, registerStaticRoutes } from '@/server/routes/http-routes'
+import { registerRealtimeRoutes } from '@/server/routes/realtime-routes'
 import { inviteId } from '@/providers/enrollment/invitations'
 
 const sdk = vi.hoisted(() => ({

@@ -6,8 +6,8 @@ A learner edits a team draft, submits a version, and receives instructor feedbac
 | --- | --- |
 | `src/pages` and `src/shell` | Start the app, choose a class or assignment, and open the team's room. |
 | `src/learner` | Start at `workspace.tsx`. The `board/` folder handles planning cards and connections, `draft/` manages shared edits and submission, and `slides/` presents, previews, and exports the deck. |
-| `worker.ts` and `src/server` | Route requests, check membership, apply draft operations, and save submission snapshots. |
-| `src/review` | Show the instructor desk, publish feedback, and display learner takeaways. |
+| `worker.ts` and `src/server` | The worker registers handlers from `routes/`. `domain.ts` checks access, and `core-actions.ts` opens workspaces and dispatches commands. In `rooms/`, the record room applies enrollment and draft changes and saves each submitted version. |
+| `src/review` | Use `classroom/` to join a class or ask a question. Instructors manage assignments and team progress in `desk/`. In `feedback/`, they review a version and approve a checklist, and learners see their takeaways. |
 | `src/providers` | Follow the feature into `enrollment/` for invitations and paid seats, `mail/` for delivery and reminders, `files/` for materials and exports, `audio/` for spoken feedback, or `jobs/` for checklist generation and quota tracking. |
 | `src/shared.ts`, `src/lib`, and `src/schemas` | Define shared types, reusable logic, and persisted records. |
 

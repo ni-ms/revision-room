@@ -1,6 +1,6 @@
 import { beforeEach, expect, it, vi } from 'vitest'
 import { recordService } from '../../support/records'
-import { AppRecordRoom } from '@/server/record-room'
+import { AppRecordRoom } from '@/server/rooms/record-room'
 
 const sdk = vi.hoisted(() => ({
   message: vi.fn(),
@@ -27,8 +27,8 @@ vi.mock('deepspace/worker', () => ({
 vi.mock('@/schemas', () => ({ schemas: [] }))
 vi.mock('@/schemas/revision', () => ({ centralSchemas: [] }))
 vi.mock('@/providers/schemas', () => ({ providerSchemas: [] }))
-vi.mock('@/server/draft-operations', () => ({ runDraftOperation: sdk.draft }))
-vi.mock('@/server/enrollment-operation', () => ({ enrollLearner: sdk.enroll }))
+vi.mock('@/server/rooms/draft-operations', () => ({ runDraftOperation: sdk.draft }))
+vi.mock('@/server/rooms/enrollment-operation', () => ({ enrollLearner: sdk.enroll }))
 import { RequestError } from '@/server/domain'
 
 function setup(scope = 'room') {

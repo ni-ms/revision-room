@@ -2,7 +2,7 @@ import { beforeEach, expect, it, vi } from 'vitest'
 import { classRecords } from '../../../support/records'
 import { createInvitation, reminderPreference, sendMailOnce, updateReminderPreference } from '@/providers/mail/mail'
 import { inviteId } from '@/providers/enrollment/invitations'
-import { enrollLearner } from '@/server/enrollment-operation'
+import { enrollLearner } from '@/server/rooms/enrollment-operation'
 import { central } from '@/server/domain'
 import { coreActions } from '@/server/core-actions'
 

@@ -3,7 +3,7 @@ import { classRecords } from '../../support/records'
 import { coreActions, loadInvitation } from '@/server/core-actions'
 import { inviteId } from '@/providers/enrollment/invitations'
 import { central } from '@/server/domain'
-import { enrollLearner } from '@/server/enrollment-operation'
+import { enrollLearner } from '@/server/rooms/enrollment-operation'
 
 const verify = vi.hoisted(() => vi.fn())
 vi.mock('@/providers/actions', () => ({ verifyProductEntitlement: verify }))

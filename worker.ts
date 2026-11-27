@@ -5,12 +5,12 @@ import { tasks, runTask } from './src/providers/mail/cron'
 import { runJob } from './src/providers/jobs/jobs'
 import { registerProviderFileRoutes } from './src/providers/files/files'
 import { ProviderLedger } from './src/providers/jobs/ledger'
-import { registerActionRoutes } from './src/server/action-routes'
-import { registerAuthRoutes, registerPlatformProxyRoutes, registerStaticRoutes } from './src/server/http-routes'
-import { registerRealtimeRoutes } from './src/server/realtime-routes'
+import { registerActionRoutes } from './src/server/routes/action-routes'
+import { registerAuthRoutes, registerPlatformProxyRoutes, registerStaticRoutes } from './src/server/routes/http-routes'
+import { registerRealtimeRoutes } from './src/server/routes/realtime-routes'
 import { appScope } from './src/server/domain'
 
-export { AppRecordRoom } from './src/server/record-room'
+export { AppRecordRoom } from './src/server/rooms/record-room'
 export { ProviderLedger }
 
 export const __DO_MANIFEST__ = [

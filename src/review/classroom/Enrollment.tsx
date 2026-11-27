@@ -1,13 +1,13 @@
-import { saveInvitation } from '../lib/saved-invitation'
+import { saveInvitation } from '../../lib/saved-invitation'
 import { Badge, Button, Group, Stack, Text, TextInput } from '@mantine/core'
 import { CheckCircle2, GraduationCap, Ticket } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { call } from '../client'
-import { PaidInviteSeat } from '../providers/controls'
-import { isProductId } from '../providers/enrollment/products'
-import type { Classroom, Team } from '../shared'
-import { FormError, Panel, useRequest } from './ui'
+import { call } from '../../client'
+import { PaidInviteSeat } from '../../providers/controls'
+import { isProductId } from '../../providers/enrollment/products'
+import type { Classroom, Team } from '../../shared'
+import { FormError, Panel, useRequest } from '../ui'
 
 type InviteDetails = { classroom: Classroom; team: Team | null; paid: boolean; productId?: string }
 type InvitePreview = { token: string; details: InviteDetails }

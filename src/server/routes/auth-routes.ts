@@ -12,7 +12,7 @@ import {
   type ExpoAuthBridgeOptions,
   type VerifyResult,
 } from 'deepspace/worker'
-import type { AppContext, Env } from '../../worker'
+import type { AppContext, Env } from '../../../worker'
 
 export async function verifyAuthToken(token: string | null | undefined, env: Env): Promise<VerifyResult | null> {
   if (!token) return null

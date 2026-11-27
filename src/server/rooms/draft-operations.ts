@@ -1,6 +1,6 @@
-import { seedSlides } from '../lib/slide-templates'
-import type { Draft, DraftProgress, TemplateId } from '../shared'
-import { RequestError } from './domain'
+import { seedSlides } from '../../lib/slide-templates'
+import type { Draft, DraftProgress, TemplateId } from '../../shared'
+import { RequestError } from '../domain'
 import type { DraftCommand, RecordStore } from './room-operations'
 import { readSnapshot, submitSnapshot } from './submission-snapshot'
 

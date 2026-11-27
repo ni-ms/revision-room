@@ -1,6 +1,6 @@
 import type { Hono } from 'hono'
 import { isPlatformReservedPath } from 'deepspace/worker'
-import type { AppContext } from '../../worker'
+import type { AppContext } from '../../../worker'
 
 export { registerAuthRoutes } from './auth-routes'
 export { registerPlatformProxyRoutes } from './billing-routes'

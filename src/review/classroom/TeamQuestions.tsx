@@ -2,9 +2,9 @@ import { Button, Stack, Text, Textarea } from '@mantine/core'
 import { useQuery } from 'deepspace'
 import { MessageSquare, Send } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
-import { call } from '../client'
-import type { Workspace } from '../shared'
-import { dateTime, FormError, formText, Panel, useRequest } from './ui'
+import { call } from '../../client'
+import type { Workspace } from '../../shared'
+import { dateTime, FormError, formText, Panel, useRequest } from '../ui'
 
 type Question = {
   text: string
