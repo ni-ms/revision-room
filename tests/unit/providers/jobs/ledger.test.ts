@@ -7,7 +7,7 @@ import {
   pendingReminders,
   ProviderLedger,
   releasePractice,
-} from '@/providers/ledger'
+} from '@/providers/jobs/ledger'
 
 function setup() {
   const db = new DatabaseSync(':memory:')

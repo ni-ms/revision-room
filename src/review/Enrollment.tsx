@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { call } from '../client'
 import { PaidInviteSeat } from '../providers/controls'
-import { isProductId } from '../providers/products'
+import { isProductId } from '../providers/enrollment/products'
 import type { Classroom, Team } from '../shared'
 import { FormError, Panel, useRequest } from './ui'
 

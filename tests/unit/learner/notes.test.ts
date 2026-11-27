@@ -2,8 +2,8 @@
 import { act, cleanup, renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import * as Y from 'yjs'
-import { useCollaborativeText } from '@/learner/notes'
-import { useSlideEdits } from '@/learner/draft-save'
+import { useCollaborativeText } from '@/learner/draft/notes'
+import { useSlideEdits } from '@/learner/draft/draft-save'
 
 const sdk = vi.hoisted(() => ({ call: vi.fn(), synced: true, canWrite: true }))
 let doc: Y.Doc

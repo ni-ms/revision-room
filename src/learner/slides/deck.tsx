@@ -1,8 +1,8 @@
 import { useState, type CSSProperties, type ReactNode } from 'react'
 import { ActionIcon, Badge, Button, Group, Stack, Text } from '@mantine/core'
 import { ChevronLeft, ChevronRight, Presentation } from 'lucide-react'
-import type { Slide as SlideData } from '../shared'
-import { slideTone } from '../lib/slide-templates'
+import type { Slide as SlideData } from '../../shared'
+import { slideTone } from '../../lib/slide-templates'
 import './deck.css'
 
 export function Slide({ slide }: { slide: SlideData }) {

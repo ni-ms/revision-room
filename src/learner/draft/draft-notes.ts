@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState } from 'react'
-import { call } from '../client'
-import type { DraftProgress, RoomRef, Slide } from '../shared'
-import { errorMessage } from '../lib/error-message'
+import { call } from '../../client'
+import type { DraftProgress, RoomRef, Slide } from '../../shared'
+import { errorMessage } from '../../lib/error-message'
 import { useCollaborativeText, type NoteState } from './notes'
 
 function noteProgressTarget(previous: DraftProgress | undefined, submissionId: string | undefined, speaker: boolean) {

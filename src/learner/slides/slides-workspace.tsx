@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { ActionIcon, Alert, Button, Group, Loader, Modal, Stack, Text, Textarea, TextInput } from '@mantine/core'
 import { ArrowDown, ArrowUp, CloudCheck, Plus, Trash2 } from 'lucide-react'
-import type { Slide } from '../shared'
+import type { Slide } from '../../shared'
 import { DeckViewer, PresentDeck } from './deck'
 import { SubmissionPanel } from './submission-panel'
-import type { TeamDraft } from './team-draft'
+import type { TeamDraft } from '../draft/team-draft'
 
 function DraftSaveStatus({ records, edits }: Pick<TeamDraft, 'records' | 'edits'>) {
   let status = 'Saved to the team draft'

@@ -1,7 +1,7 @@
 import { beforeEach, expect, it, vi } from 'vitest'
 import { classRecords } from '../../../support/records'
-import { createInvitation, reminderPreference, sendMailOnce, updateReminderPreference } from '@/providers/mail'
-import { inviteId } from '@/providers/invitations'
+import { createInvitation, reminderPreference, sendMailOnce, updateReminderPreference } from '@/providers/mail/mail'
+import { inviteId } from '@/providers/enrollment/invitations'
 import { enrollLearner } from '@/server/enrollment-operation'
 import { central } from '@/server/domain'
 import { coreActions } from '@/server/core-actions'
@@ -11,7 +11,7 @@ vi.mock('deepspace/worker', () => ({
   RECORD_NOT_FOUND: 'missing',
   computeHmacHex: async () => 'f'.repeat(64),
 }))
-vi.mock('@/providers/ledger', () => external)
+vi.mock('@/providers/jobs/ledger', () => external)
 vi.mock('@/providers/integration', () => ({ ...external, providerMessage: (_: unknown, message: string) => message }))
 beforeEach(() => {
   vi.resetAllMocks()

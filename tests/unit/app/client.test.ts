@@ -1,6 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { call } from '@/client'
-import { fileRequest } from '@/providers/file-client'
+import { fileRequest } from '@/providers/files/file-client'
 
 const token = vi.hoisted(() => vi.fn())
 vi.mock('deepspace', () => ({ getAuthToken: token }))

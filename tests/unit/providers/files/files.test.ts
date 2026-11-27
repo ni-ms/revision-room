@@ -2,7 +2,7 @@ import { Hono } from 'hono'
 import { beforeEach, expect, it, vi } from 'vitest'
 import type { AppContext } from '../../../../worker'
 import { classRecords } from '../../../support/records'
-import { listMaterials, registerProviderFileRoutes } from '@/providers/files'
+import { listMaterials, registerProviderFileRoutes } from '@/providers/files/files'
 
 const storage = vi.hoisted(() => ({
   upload: vi.fn(),
@@ -22,7 +22,7 @@ vi.mock('deepspace/worker', () => ({
   appFiles: () => storage,
   verifyJwt: async () => ({ result: { userId: storage.user, claims: {} } }),
 }))
-vi.mock('@/providers/ledger', () => ({ consume: storage.consume }))
+vi.mock('@/providers/jobs/ledger', () => ({ consume: storage.consume }))
 beforeEach(() => {
   vi.resetAllMocks()
   storage.user = 'teacher'

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { deckHtml } from '@/learner/deck-export'
+import { deckHtml } from '@/learner/slides/deck-export'
 import { seedSlides } from '@/lib/slide-templates'
 
 it.each(['research', 'proposal', 'teaching'] as const)('exports the %s template with independent editable slides', template => {

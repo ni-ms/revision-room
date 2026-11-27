@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { inviteId, type Invitation } from '../providers/invitations'
+import { inviteId, type Invitation } from '../providers/enrollment/invitations'
 import { verifyProductEntitlement } from '../providers/actions'
 import { type Assignment, type Classroom, type Dashboard, type Team } from '../shared'
 import {

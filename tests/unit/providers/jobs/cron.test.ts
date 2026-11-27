@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { classRecords } from '../../../support/records'
-import { runTask } from '@/providers/cron'
+import { runTask } from '@/providers/mail/cron'
 
 const mail = vi.hoisted(() => ({ sendMailOnce: vi.fn(), pendingReminders: vi.fn() }))
 vi.mock('deepspace/worker', () => ({ RECORD_NOT_FOUND: 'missing' }))
-vi.mock('@/providers/ledger', () => mail)
-vi.mock('@/providers/mail', () => mail)
+vi.mock('@/providers/jobs/ledger', () => mail)
+vi.mock('@/providers/mail/mail', () => mail)
 const day = 86400000
 beforeEach(() => {
   vi.resetAllMocks()

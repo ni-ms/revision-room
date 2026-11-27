@@ -1,12 +1,12 @@
 import { computeHmacHex } from 'deepspace/worker'
 import { z } from 'zod'
-import type { Env } from '../../worker'
-import { central, id, parse, requireClass, RequestError, type Handler, type Membership, membershipId } from '../server/domain'
-import type { Team } from '../shared'
-import { inviteId, type Invitation } from './invitations'
-import { invokeProvider, providerMessage } from './integration'
-import { consume } from './ledger'
-import { isProductId, type ProductId } from './products'
+import type { Env } from '../../../worker'
+import { central, id, parse, requireClass, RequestError, type Handler, type Membership, membershipId } from '../../server/domain'
+import type { Team } from '../../shared'
+import { inviteId, type Invitation } from '../enrollment/invitations'
+import { invokeProvider, providerMessage } from '../integration'
+import { consume } from '../jobs/ledger'
+import { isProductId, type ProductId } from '../enrollment/products'
 
 const DAY = 24 * 60 * 60 * 1000
 const email = z.email().max(254).transform((address) => address.trim().toLowerCase())

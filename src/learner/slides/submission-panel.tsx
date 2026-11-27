@@ -1,9 +1,9 @@
 import { Alert, Badge, Button, Group, Modal, Stack, Text } from '@mantine/core'
 import { Send } from 'lucide-react'
-import { DraftExport } from '../providers/controls'
-import { learnerDate, progressLabels } from './draft-records'
-import { LearnerPanel } from './learner-panel'
-import type { TeamDraft } from './team-draft'
+import { DraftExport } from '../../providers/controls'
+import { learnerDate, progressLabels } from '../draft/draft-records'
+import { LearnerPanel } from '../learner-panel'
+import type { TeamDraft } from '../draft/team-draft'
 
 function SubmissionDialog({ teamDraft, disabled }: { teamDraft: TeamDraft; disabled: boolean }) {
   const { submission, notes, slides } = teamDraft

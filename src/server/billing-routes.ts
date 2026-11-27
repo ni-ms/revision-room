@@ -2,7 +2,7 @@ import { apiWorkerFetch, readBoundedBodyText, type VerifyResult } from 'deepspac
 import type { Context, Hono } from 'hono'
 import { z } from 'zod'
 import type { AppContext } from '../../worker'
-import { inviteId } from '../providers/invitations'
+import { inviteId } from '../providers/enrollment/invitations'
 import { resolveAuth } from './auth-routes'
 import { loadInvitation } from './core-actions'
 import { RequestError, verifiedEmail } from './domain'

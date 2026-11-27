@@ -1,11 +1,11 @@
 import { apiWorkerFetch, computeHmacHex } from 'deepspace/worker'
 import { RequestError, type ActionContext, type Handler } from '../server/domain'
-import { listMaterials } from './files'
+import { listMaterials } from './files/files'
 import { identityHeaders, invokeProvider, providerMessage } from './integration'
-import { checklistStatus, requestChecklist } from './jobs'
-import { consume } from './ledger'
-import { createInvitation, reminderPreference, updateReminderPreference } from './mail'
-import { isProductId } from './products'
+import { checklistStatus, requestChecklist } from './jobs/jobs'
+import { consume } from './jobs/ledger'
+import { createInvitation, reminderPreference, updateReminderPreference } from './mail/mail'
+import { isProductId } from './enrollment/products'
 import { loadScopedSubmission } from './scoped'
 
 export async function verifyProductEntitlement(ctx: ActionContext, productId: string): Promise<boolean> {

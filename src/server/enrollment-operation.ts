@@ -1,5 +1,5 @@
 import type { Env } from '../../worker'
-import type { Invitation } from '../providers/invitations'
+import type { Invitation } from '../providers/enrollment/invitations'
 import type { Team } from '../shared'
 import { loadInvitation } from './core-actions'
 import { membershipId, RequestError, type Membership } from './domain'

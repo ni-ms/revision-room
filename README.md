@@ -5,10 +5,10 @@ A learner edits a team draft, submits a version, and receives instructor feedbac
 | Directory or file | Responsibility |
 | --- | --- |
 | `src/pages` and `src/shell` | Start the app, choose a class or assignment, and open the team's room. |
-| `src/learner` | Edit slides, collaborative notes, and planning boards. Submit or export a deck. |
+| `src/learner` | Start at `workspace.tsx`. The `board/` folder handles planning cards and connections, `draft/` manages shared edits and submission, and `slides/` presents, previews, and exports the deck. |
 | `worker.ts` and `src/server` | Route requests, check membership, apply draft operations, and save submission snapshots. |
 | `src/review` | Show the instructor desk, publish feedback, and display learner takeaways. |
-| `src/providers` | Connect email, payments, files, audio, and background jobs. |
+| `src/providers` | Follow the feature into `enrollment/` for invitations and paid seats, `mail/` for delivery and reminders, `files/` for materials and exports, `audio/` for spoken feedback, or `jobs/` for checklist generation and quota tracking. |
 | `src/shared.ts`, `src/lib`, and `src/schemas` | Define shared types, reusable logic, and persisted records. |
 
 Run `npm run validate` to type-check the app and enforce the 85% whole-app branch coverage threshold. The report includes application files that the tests never import. Use `npm run test:unit` during development or `npm run test:coverage` to see the per-file breakdown.

@@ -1,5 +1,5 @@
 import { useQuery, useRecordContext } from 'deepspace'
-import type { Draft, DraftProgress, Feedback, Slide, Submission } from '../shared'
+import type { Draft, DraftProgress, Feedback, Slide, Submission } from '../../shared'
 import type { NoteState } from './notes'
 import type { useSlideEdits } from './draft-save'
 

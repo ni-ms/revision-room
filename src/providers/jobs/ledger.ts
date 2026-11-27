@@ -1,4 +1,4 @@
-import type { Env } from '../../worker'
+import type { Env } from '../../../worker'
 
 const limits = {
   'invite-email': { app: 50, caller: 12 },

@@ -1,10 +1,10 @@
 import { enqueueJob, type Job, type JobContext } from 'deepspace/worker'
 import { z } from 'zod'
-import type { Env } from '../../worker'
-import { appScope, id, parse, RequestError, requireWorkspace, room, type Handler } from '../server/domain'
-import { invokeProvider, providerMessage } from './integration'
+import type { Env } from '../../../worker'
+import { appScope, id, parse, RequestError, requireWorkspace, room, type Handler } from '../../server/domain'
+import { invokeProvider, providerMessage } from '../integration'
 import { acquirePractice, consume, releasePractice } from './ledger'
-import { loadScopedSubmission, submissionRef } from './scoped'
+import { loadScopedSubmission, submissionRef } from '../scoped'
 
 const KIND = 'practice-checklist'
 const STALE_AFTER = 20 * 60_000

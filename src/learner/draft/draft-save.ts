@@ -1,7 +1,7 @@
-import { errorMessage } from '../lib/error-message'
+import { errorMessage } from '../../lib/error-message'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { call } from '../client'
-import type { RoomRef, Slide } from '../shared'
+import { call } from '../../client'
+import type { RoomRef, Slide } from '../../shared'
 
 type Patch = Partial<Pick<Slide, 'title' | 'body'>>
 type Preview = Record<string, Patch>

@@ -2,13 +2,13 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react'
 import { beforeEach, expect, it, vi } from 'vitest'
 import { renderApp } from '../../../support/render'
-import { MaterialsPanel } from '@/providers/material-controls'
-import { DraftExport, ReviewedExport } from '@/providers/export-controls'
-import { ReminderPreference } from '@/providers/reminder-preference'
+import { MaterialsPanel } from '@/providers/files/material-controls'
+import { DraftExport, ReviewedExport } from '@/providers/files/export-controls'
+import { ReminderPreference } from '@/providers/mail/reminder-preference'
 
 const service = vi.hoisted(() => ({ call: vi.fn(), fileRequest: vi.fn(), downloadResponse: vi.fn() }))
 vi.mock('@/client', () => ({ call: service.call }))
-vi.mock('@/providers/file-client', () => service)
+vi.mock('@/providers/files/file-client', () => service)
 beforeEach(() => vi.resetAllMocks())
 const button = (name: string) => screen.getByRole('button', { name })
 it('uploads a team file, refreshes the list, and retries a failed download', async () => {

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, expect, it, vi } from 'vitest'
-import { downloadResponse } from '@/providers/file-client'
+import { downloadResponse } from '@/providers/files/file-client'
 
 vi.mock('deepspace', () => ({ getAuthToken: vi.fn() }))
 afterEach(() => {

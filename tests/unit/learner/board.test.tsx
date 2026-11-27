@@ -2,7 +2,7 @@
 import { fireEvent, screen, within } from '@testing-library/react'
 import { beforeEach, expect, it, vi } from 'vitest'
 import { renderApp } from '../../support/render'
-import { PlanningBoard } from '@/learner/board'
+import { PlanningBoard } from '@/learner/board/board'
 
 const canvas = vi.hoisted(() => ({
   connected: true,

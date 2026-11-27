@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { Slide, Workspace } from '../shared'
+import type { Slide, Workspace } from '../../shared'
 import { useDraftNotes } from './draft-notes'
 import { orderedSlides, useDraftRecords } from './draft-records'
 import { useSlideEdits } from './draft-save'

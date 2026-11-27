@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { call } from '../client'
-import type { RoomRef, Slide } from '../shared'
-import { errorMessage } from '../lib/error-message'
+import { call } from '../../client'
+import type { RoomRef, Slide } from '../../shared'
+import { errorMessage } from '../../lib/error-message'
 
 type Operation = 'add' | 'remove' | 'order' | 'progress'
 type StructureOptions = {

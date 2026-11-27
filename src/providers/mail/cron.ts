@@ -1,9 +1,9 @@
 import type { CronTask } from 'deepspace/worker'
-import type { Env } from '../../worker'
-import { central, type Membership, membershipId } from '../server/domain'
-import type { Assignment } from '../shared'
+import type { Env } from '../../../worker'
+import { central, type Membership, membershipId } from '../../server/domain'
+import type { Assignment } from '../../shared'
 import { sendMailOnce } from './mail'
-import { pendingReminders } from './ledger'
+import { pendingReminders } from '../jobs/ledger'
 
 const DAY = 24 * 60 * 60 * 1000
 const TASK = 'assignment-reminders'

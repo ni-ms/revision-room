@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
-import { call } from '../client'
-import type { RoomRef, Submission } from '../shared'
-import { errorMessage } from '../lib/error-message'
+import { call } from '../../client'
+import type { RoomRef, Submission } from '../../shared'
+import { errorMessage } from '../../lib/error-message'
 
 type SubmitOptions = {
   room: RoomRef

@@ -1,9 +1,9 @@
 import { Alert, Button, CopyButton, Group, Select, Stack, Text, TextInput } from '@mantine/core'
 import { useRef, useState } from 'react'
-import { call } from '../client'
-import type { Team } from '../shared'
-import { errorMessage } from '../lib/error-message'
-import type { InvitationDelivery } from './mail'
+import { call } from '../../client'
+import type { Team } from '../../shared'
+import { errorMessage } from '../../lib/error-message'
+import type { InvitationDelivery } from '../mail/mail'
 import { oneTimeProducts } from './products'
 
 type InviteResult = { link: string; delivery: InvitationDelivery; message?: string }

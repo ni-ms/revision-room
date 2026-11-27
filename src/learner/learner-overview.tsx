@@ -3,10 +3,10 @@ import { Badge, Button, Group, Stack, Text, Textarea } from '@mantine/core'
 import { BookOpen, ClipboardCheck, Clock3, FileText, GraduationCap, Presentation, Shapes, Users } from 'lucide-react'
 import { MaterialsPanel, ReminderPreference } from '../providers/controls'
 import type { Slide as SlideData, Workspace } from '../shared'
-import { Slide } from './deck'
-import { learnerDate, progressLabels } from './draft-records'
+import { Slide } from './slides/deck'
+import { learnerDate, progressLabels } from './draft/draft-records'
 import { LearnerPanel } from './learner-panel'
-import type { TeamDraft } from './team-draft'
+import type { TeamDraft } from './draft/team-draft'
 
 type OverviewProps = {
   workspace: Workspace

@@ -5,7 +5,7 @@ import { classRecords } from '../../support/records'
 import { registerActionRoutes } from '@/server/action-routes'
 import { registerAuthRoutes, registerPlatformProxyRoutes, registerStaticRoutes } from '@/server/http-routes'
 import { registerRealtimeRoutes } from '@/server/realtime-routes'
-import { inviteId } from '@/providers/invitations'
+import { inviteId } from '@/providers/enrollment/invitations'
 
 const sdk = vi.hoisted(() => ({
   verifyJwt: vi.fn(),

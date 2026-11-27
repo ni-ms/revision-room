@@ -4,7 +4,7 @@ import { BoardLinks, BoardTools, EditBoardCard } from './board-controls'
 import { cardText, useBoardCanvas, type BoardCard, type CardEditor } from './board-data'
 import { useBoardDrag } from './board-drag'
 import { BoardSurface } from './board-surface'
-import './workspace.css'
+import '../workspace.css'
 
 export function PlanningBoard({ roomId }: { roomId: string }) {
   const board = useBoardCanvas(roomId)

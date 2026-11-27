@@ -1,7 +1,7 @@
 import { beforeEach, expect, it, vi } from 'vitest'
 import type { Job, JobContext } from 'deepspace/worker'
 import { classRecords } from '../../../support/records'
-import { checklistStatus, requestChecklist, runJob } from '@/providers/jobs'
+import { checklistStatus, requestChecklist, runJob } from '@/providers/jobs/jobs'
 
 const external = vi.hoisted(() => ({
   enqueueJob: vi.fn(),
@@ -11,7 +11,7 @@ const external = vi.hoisted(() => ({
   invokeProvider: vi.fn(),
 }))
 vi.mock('deepspace/worker', () => ({ RECORD_NOT_FOUND: 'missing', enqueueJob: external.enqueueJob }))
-vi.mock('@/providers/ledger', () => external)
+vi.mock('@/providers/jobs/ledger', () => external)
 vi.mock('@/providers/integration', () => ({
   invokeProvider: external.invokeProvider,
   providerMessage: (_: unknown, fallback: string) => fallback,

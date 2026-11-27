@@ -2,7 +2,7 @@
 import { act, fireEvent, screen } from '@testing-library/react'
 import { beforeEach, expect, it, vi } from 'vitest'
 import { renderApp } from '../../../support/render'
-import { AudioFeedback } from '@/providers/audio-feedback'
+import { AudioFeedback } from '@/providers/audio/audio-feedback'
 
 const sdk = vi.hoisted(() => ({
   call: vi.fn(),

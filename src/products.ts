@@ -1,1 +1,1 @@
-export { oneTimeProducts } from './providers/products'
+export { oneTimeProducts } from './providers/enrollment/products'
