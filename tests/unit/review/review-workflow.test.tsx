@@ -15,7 +15,7 @@ const sdk = vi.hoisted(() => ({
 vi.mock('deepspace', () => ({
   useQuery: (name: string) => ({ records: sdk.records[name] ?? [], status: sdk.status }),
 }))
-vi.mock('@/client', () => ({ call: sdk.call }))
+vi.mock('@/app/client', () => ({ call: sdk.call }))
 const button = (name: string | RegExp) => screen.getByRole('button', { name })
 const instructor = { ...workspace, role: 'instructor' as const }
 const ref = { assignmentId: workspace.assignment.id, teamId: workspace.team.id }

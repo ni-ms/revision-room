@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { call } from '../../client'
+import { call } from '../../app/client'
 import type { RoomRef, Submission } from '../../shared'
 import { errorMessage } from '../../lib/error-message'
 

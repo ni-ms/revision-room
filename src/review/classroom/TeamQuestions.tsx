@@ -2,7 +2,7 @@ import { Button, Stack, Text, Textarea } from '@mantine/core'
 import { useQuery } from 'deepspace'
 import { MessageSquare, Send } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
-import { call } from '../../client'
+import { call } from '../../app/client'
 import type { Workspace } from '../../shared'
 import { dateTime, FormError, formText, Panel, useRequest } from '../ui'
 

@@ -2,14 +2,14 @@ import { Alert, Button, Loader, NativeSelect, Paper, Stack, Text } from '@mantin
 import { RecordProvider, RecordScope } from 'deepspace'
 import { ArrowLeft } from 'lucide-react'
 import { useCallback } from 'react'
-import { call } from '../client'
-import LearnerWorkspace from '../learner/workspace'
-import { InstructorReview, Takeaways, TeamQuestions } from '../review'
-import { schemas } from '../schemas'
-import type { Dashboard, RoomRef, Workspace } from '../shared'
-import type { Account } from './header'
-import { LoadAlert, useActionData } from './load-action'
-import { learnerAssignments, refForAssignment, type ChangeView, type RoomView } from './navigation'
+import { call } from '../../app/client'
+import LearnerWorkspace from '../../learner/workspace'
+import { InstructorReview, Takeaways, TeamQuestions } from '../../review'
+import { schemas } from '../../schemas'
+import type { Dashboard, RoomRef, Workspace } from '../../shared'
+import type { Account } from '../navigation/header'
+import { LoadAlert, useActionData } from '../load-action'
+import { learnerAssignments, refForAssignment, type ChangeView, type RoomView } from '../navigation/navigation'
 
 export function TeamRoom({ target, view, user, dashboard, navigate }: {
   target?: RoomRef

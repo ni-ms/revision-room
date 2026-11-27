@@ -1,14 +1,14 @@
 import { saveInvitation } from '../lib/saved-invitation'
 import { Loader } from '@mantine/core'
 import { useSearchParams } from 'react-router-dom'
-import { call } from '../client'
+import { call } from '../app/client'
 import { InstructorDesk } from '../review'
 import type { Dashboard } from '../shared'
-import { ClassDetails } from './class-details'
-import { Header, type Account } from './header'
+import { ClassDetails } from './views/class-details'
+import { Header, type Account } from './navigation/header'
 import { LoadAlert, useActionData } from './load-action'
-import { activeView, links, targetFor, viewSearch, visibleLinks, type ChangeView, type View } from './navigation'
-import { TeamRoom } from './team-room'
+import { activeView, links, targetFor, viewSearch, visibleLinks, type ChangeView, type View } from './navigation/navigation'
+import { TeamRoom } from './views/team-room'
 
 const loadDashboard = () => call<Dashboard>('dashboard')
 

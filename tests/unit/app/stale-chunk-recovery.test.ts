@@ -1,5 +1,5 @@
 import { expect, it, vi } from 'vitest'
-import { installStaleChunkRecovery } from '@/stale-chunk-recovery'
+import { installStaleChunkRecovery } from '@/app/stale-chunk-recovery'
 
 function setup(previous: string | null = null) {
   const storage = { getItem: vi.fn(() => previous), setItem: vi.fn(), removeItem: vi.fn() }

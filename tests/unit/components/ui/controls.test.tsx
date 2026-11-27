@@ -2,10 +2,10 @@
 import { fireEvent, screen, within } from '@testing-library/react'
 import { expect, it, vi } from 'vitest'
 import { renderApp } from '../../../support/render'
-import { Checkbox } from '@/components/ui/Checkbox'
-import { ConfirmModal } from '@/components/ui/Modal'
-import { EmptyState } from '@/components/ui/EmptyState'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/Select'
+import { Checkbox } from '@/components/ui/forms/Checkbox'
+import { ConfirmModal } from '@/components/ui/overlays/Modal'
+import { EmptyState } from '@/components/ui/display/EmptyState'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/forms/Select'
 
 it('handles mixed checkboxes in controlled and uncontrolled forms', () => {
   const changed = vi.fn()

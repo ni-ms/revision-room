@@ -23,7 +23,7 @@ export default defineConfig({
       reporter: ['text', 'json-summary'],
       thresholds: {
         branches: 85,
-        'src/{lib/error-message,review/poll,lib/slide-templates,learner/slides/deck-export,shell/navigation,server/rooms/submission-snapshot,server/rooms/draft-operations}.ts': {
+        'src/{lib/error-message,review/poll,lib/slide-templates,learner/slides/deck-export,shell/navigation/navigation,server/rooms/submission-snapshot,server/rooms/draft-operations}.ts': {
           branches: 100,
         },
       },

@@ -8,7 +8,7 @@ import { useSlideEdits } from '@/learner/draft/draft-save'
 const sdk = vi.hoisted(() => ({ call: vi.fn(), synced: true, canWrite: true }))
 let doc: Y.Doc
 vi.mock('deepspace', () => ({ useYjsField: () => ({ doc, synced: sdk.synced, canWrite: sdk.canWrite }) }))
-vi.mock('@/client', () => ({ call: sdk.call }))
+vi.mock('@/app/client', () => ({ call: sdk.call }))
 beforeEach(() => {
   doc = new Y.Doc()
   sdk.synced = true

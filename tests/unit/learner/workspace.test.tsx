@@ -14,7 +14,7 @@ const sdk = vi.hoisted(() => ({
   records: {} as Record<string, { recordId: string; data: object }[]>,
 }))
 const docs = new Map<string, Y.Doc>()
-vi.mock('@/client', () => ({ call: sdk.call }))
+vi.mock('@/app/client', () => ({ call: sdk.call }))
 vi.mock('deepspace', () => ({
   useRecordContext: () => ({ ready: sdk.ready }),
   useQuery: (collection: string) => ({ records: sdk.records[collection] ?? [], status: sdk.status }),

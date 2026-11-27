@@ -11,7 +11,7 @@ const sdk = vi.hoisted(() => ({
   mic: vi.fn(),
   startAudio: vi.fn(),
 }))
-vi.mock('@/client', () => ({ call: sdk.call }))
+vi.mock('@/app/client', () => ({ call: sdk.call }))
 const eventNames = {
   TrackSubscribed: 'track',
   TrackUnsubscribed: 'removed',

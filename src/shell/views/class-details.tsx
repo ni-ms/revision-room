@@ -1,8 +1,8 @@
 import { Button, Group, Paper, Stack, Text } from '@mantine/core'
 import { ArrowUpRight, BookOpen } from 'lucide-react'
-import { Enrollment } from '../review'
-import type { Assignment, Classroom, Dashboard } from '../shared'
-import { learnerAssignments, learnerClasses, refForAssignment, type ChangeView } from './navigation'
+import { Enrollment } from '../../review'
+import type { Assignment, Classroom, Dashboard } from '../../shared'
+import { learnerAssignments, learnerClasses, refForAssignment, type ChangeView } from '../navigation/navigation'
 
 export function ClassDetails({ dashboard, refresh, navigate }: {
   dashboard: Dashboard

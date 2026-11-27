@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import type { Dashboard } from '@/shared'
-import { activeView, links, targetFor, viewSearch, visibleLinks } from '@/shell/navigation'
+import { activeView, links, targetFor, viewSearch, visibleLinks } from '@/shell/navigation/navigation'
 
 const classroom = { id: 'class', title: '', description: '', instructorId: 'teacher' }
 const team = { id: 'team', classId: classroom.id, name: '' }

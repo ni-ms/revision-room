@@ -2,7 +2,7 @@ import { Badge, Button, Group, Loader, Modal, Stack, Text, Textarea } from '@man
 import { useQuery } from 'deepspace'
 import { BookOpen, Check, Clock3, Layers3, MessageSquare, Send } from 'lucide-react'
 import { useState } from 'react'
-import { call } from '../../client'
+import { call } from '../../app/client'
 import { DeckViewer, PresentDeck } from '../../learner/slides/deck'
 import { AudioFeedback, MaterialsPanel } from '../../providers/controls'
 import type { Feedback, SubmissionRef, DraftProgress, Submission, Workspace } from '../../shared'

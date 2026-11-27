@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react'
-import { call } from '../../client'
+import { call } from '../../app/client'
 import type { DraftProgress, RoomRef, Slide } from '../../shared'
 import { errorMessage } from '../../lib/error-message'
 import { useCollaborativeText, type NoteState } from './notes'

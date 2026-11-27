@@ -3,8 +3,8 @@ import { createRoot, hydrateRoot } from 'react-dom/client'
 // the initial bundle for a public top-level route such as `/`.
 import { routes } from '@generouted/react-router/lazy'
 import { createBrowserRouter, RouterProvider } from 'react-router'
-import { installStaleChunkRecovery } from './stale-chunk-recovery'
-import './styles.css'
+import { installStaleChunkRecovery } from './app/stale-chunk-recovery'
+import './styles/styles.css'
 
 async function main() {
   const root = document.getElementById('root')!

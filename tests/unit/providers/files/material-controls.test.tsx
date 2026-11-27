@@ -7,7 +7,7 @@ import { DraftExport, ReviewedExport } from '@/providers/files/export-controls'
 import { ReminderPreference } from '@/providers/mail/reminder-preference'
 
 const service = vi.hoisted(() => ({ call: vi.fn(), fileRequest: vi.fn(), downloadResponse: vi.fn() }))
-vi.mock('@/client', () => ({ call: service.call }))
+vi.mock('@/app/client', () => ({ call: service.call }))
 vi.mock('@/providers/files/file-client', () => service)
 beforeEach(() => vi.resetAllMocks())
 const button = (name: string) => screen.getByRole('button', { name })

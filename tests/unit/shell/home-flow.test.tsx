@@ -21,7 +21,7 @@ const sdk = vi.hoisted(() => ({
     chargeOnce: vi.fn(),
   },
 }))
-vi.mock('@/client', () => ({ call: sdk.call }))
+vi.mock('@/app/client', () => ({ call: sdk.call }))
 vi.mock('@/schemas', () => ({ schemas: [] }))
 vi.mock('deepspace', () => ({
   useAuthUser: () => sdk,

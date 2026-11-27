@@ -1,6 +1,6 @@
 import { errorMessage } from '../../lib/error-message'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { call } from '../../client'
+import { call } from '../../app/client'
 import type { RoomRef, Slide } from '../../shared'
 
 type Patch = Partial<Pick<Slide, 'title' | 'body'>>

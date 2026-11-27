@@ -15,35 +15,35 @@
 export { cn } from '@/lib/utils'
 
 /* Form */
-export { Button, buttonVariants, type ButtonProps } from './Button'
-export { Input } from './Input'
-export { Textarea } from './Textarea'
-export { SearchInput } from './SearchInput'
+export { Button, buttonVariants, type ButtonProps } from './interaction/Button'
+export { Input } from './forms/Input'
+export { Textarea } from './forms/Textarea'
+export { SearchInput } from './forms/SearchInput'
 export {
   Select, SelectGroup, SelectValue, SelectTrigger, SelectContent,
   SelectLabel, SelectItem, SelectSeparator,
-} from './Select'
-export { Checkbox } from './Checkbox'
-export { Switch } from './Switch'
-export { Label } from './Label'
+} from './forms/Select'
+export { Checkbox } from './forms/Checkbox'
+export { Switch } from './forms/Switch'
+export { Label } from './forms/Label'
 
 /* Layout */
-export { Tabs, TabsList, TabsTrigger, TabsContent } from './Tabs'
+export { Tabs, TabsList, TabsTrigger, TabsContent } from './interaction/Tabs'
 
 /* Data display */
-export { Badge, type BadgeProps } from './Badge'
-export { Avatar, AvatarImage, AvatarFallback } from './Avatar'
-export { EmptyState } from './EmptyState'
+export { Badge, type BadgeProps } from './display/Badge'
+export { Avatar, AvatarImage, AvatarFallback } from './display/Avatar'
+export { EmptyState } from './display/EmptyState'
 
 /* Feedback */
-export { ToastProvider, useToast } from './Toast'
+export { ToastProvider, useToast } from './display/Toast'
 
 /* Overlay — `Modal` for simple controlled dialogs; the `Dialog` family for
  * triggers, nesting, and custom composition. */
 export {
   Dialog, DialogPortal, DialogOverlay, DialogTrigger, DialogClose,
   DialogContent, DialogHeader, DialogFooter, DialogTitle, DialogDescription,
-} from './Dialog'
-export { Modal, ConfirmModal } from './Modal'
-export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from './Tooltip'
-export { Popover, PopoverTrigger, PopoverContent, PopoverClose } from './Popover'
+} from './overlays/Dialog'
+export { Modal, ConfirmModal } from './overlays/Modal'
+export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from './overlays/Tooltip'
+export { Popover, PopoverTrigger, PopoverContent, PopoverClose } from './overlays/Popover'

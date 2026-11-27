@@ -1,5 +1,5 @@
 import { ClipboardCheck, GraduationCap, LayoutGrid, Presentation, Shapes, Users } from 'lucide-react'
-import type { Dashboard, RoomRef } from '../shared'
+import type { Dashboard, RoomRef } from '../../shared'
 
 export const links = [
   { id: 'instructor', label: 'Instructor desk', icon: Users },

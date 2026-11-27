@@ -1,6 +1,6 @@
 import { Button, Modal, NativeSelect, SimpleGrid, Stack, Text, Textarea, TextInput } from '@mantine/core'
 import type { FormEvent, ReactNode } from 'react'
-import { call } from '../../client'
+import { call } from '../../app/client'
 import type { Assignment, Classroom } from '../../shared'
 import { templateOptions } from './DeskSections'
 import { FormError, formText, useRequest } from '../ui'

@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactNode } from 'react'
 import { cn } from '@/lib/utils'
-import { Button } from './Button'
+import { Button } from '../interaction/Button'
 
 interface Action {
   label: string

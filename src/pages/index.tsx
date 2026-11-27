@@ -2,7 +2,7 @@ import { GraduationCap, ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Seo } from '../components/Seo'
 import { seo } from '../seo'
-import '../studio.css'
+import '../styles/studio.css'
 
 export default function Landing() {
   return <div className="rr-landing" data-testid="static-landing">

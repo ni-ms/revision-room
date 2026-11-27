@@ -2,7 +2,7 @@
 import { act, fireEvent, screen, within } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import { renderApp } from '../../../support/render'
-import { ToastProvider, useToast } from '@/components/ui/Toast'
+import { ToastProvider, useToast } from '@/components/ui/display/Toast'
 
 function Notifications() {
   const notifications = useToast()

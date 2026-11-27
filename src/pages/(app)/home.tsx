@@ -3,9 +3,9 @@ import { AuthOverlay, useAuthUser } from 'deepspace'
 import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { SignedInWorkspace } from '../../shell/workspace'
-import { Header } from '../../shell/header'
+import { Header } from '../../shell/navigation/header'
 import { readInvitation, saveInvitation } from '../../lib/saved-invitation'
-import '../../studio.css'
+import '../../styles/studio.css'
 
 export default function Home() {
   const { isLoaded, user } = useAuthUser()

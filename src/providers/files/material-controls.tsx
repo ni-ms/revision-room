@@ -1,7 +1,7 @@
 import { Alert, Button, FileInput, Group, Stack, Text } from '@mantine/core'
 import { Download, FileText, Upload } from 'lucide-react'
 import { useEffect, useState, type FormEvent } from 'react'
-import { call } from '../../client'
+import { call } from '../../app/client'
 import { errorMessage } from '../../lib/error-message'
 import { downloadResponse, fileRequest } from './file-client'
 import type { Material } from './files'

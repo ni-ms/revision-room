@@ -1,6 +1,6 @@
 import { Alert, Button, CopyButton, Group, Select, Stack, Text, TextInput } from '@mantine/core'
 import { useRef, useState } from 'react'
-import { call } from '../../client'
+import { call } from '../../app/client'
 import type { Team } from '../../shared'
 import { errorMessage } from '../../lib/error-message'
 import type { InvitationDelivery } from '../mail/mail'

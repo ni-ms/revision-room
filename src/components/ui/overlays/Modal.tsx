@@ -9,7 +9,7 @@ import {
   DialogDescription as DDescription,
   DialogFooter as DFooter,
 } from './Dialog'
-import { Button } from './Button'
+import { Button } from '../interaction/Button'
 import { cn } from '@/lib/utils'
 
 // ============================================================================

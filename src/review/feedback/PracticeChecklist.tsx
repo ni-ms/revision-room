@@ -3,7 +3,7 @@ import { errorMessage } from '../../lib/error-message'
 import { Button, Group, Stack, Text, Textarea } from '@mantine/core'
 import { ClipboardCheck, Sparkles } from 'lucide-react'
 import { useEffect, useState, type FormEvent } from 'react'
-import { call } from '../../client'
+import { call } from '../../app/client'
 import { pollReviewData } from '../poll'
 import { FormError, Panel, useRequest } from '../ui'
 
