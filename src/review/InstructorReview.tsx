@@ -5,10 +5,9 @@ import { useState } from 'react'
 import { call } from '../client'
 import { DeckViewer, PresentDeck } from '../learner/deck'
 import { AudioFeedback, MaterialsPanel } from '../providers/controls'
-import type { DraftProgress, Submission, Workspace } from '../shared'
+import type { Feedback, SubmissionRef, DraftProgress, Submission, Workspace } from '../shared'
 import { PracticeChecklist } from './PracticeChecklist'
 import { TeamQuestions } from './TeamQuestions'
-import type { Feedback, ReviewRef } from './types'
 import { dateTime, FormError, formText, Panel, progressLabel, useRequest } from './ui'
 
 export function InstructorReview({ workspace }: { workspace: Workspace }) {
@@ -79,7 +78,7 @@ function SubmissionReview({ workspace, submissions, feedback, feedbackReady }: {
   </>
 }
 
-function FeedbackForm({ refIds, feedback }: { refIds: ReviewRef; feedback?: Feedback }) {
+function FeedbackForm({ refIds, feedback }: { refIds: SubmissionRef; feedback?: Feedback }) {
   const request = useRequest()
   const [saved, setSaved] = useState(false)
   return <Panel title="Written feedback" icon={MessageSquare} className="review-feedback">

@@ -1,3 +1,4 @@
+import { saveInvitation } from '../lib/saved-invitation'
 import { Badge, Button, Group, Stack, Text, TextInput } from '@mantine/core'
 import { CheckCircle2, GraduationCap, Ticket } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
@@ -10,7 +11,6 @@ import { FormError, Panel, useRequest } from './ui'
 
 type InviteDetails = { classroom: Classroom; team: Team | null; paid: boolean; productId?: string }
 type InvitePreview = { token: string; details: InviteDetails }
-const inviteStorageKey = 'revision-room-invite'
 
 function extractToken(input: string) {
   const value = input.trim()
@@ -35,7 +35,7 @@ export function Enrollment({ onRefresh }: { onRefresh: () => void | Promise<void
     await runPreview(async () => {
       if (!token) throw new Error('Enter the invitation code or link from your instructor.')
       const details = await call<InviteDetails>('invite-preview', { token })
-      if (details.paid) saveCheckoutInvite(token)
+      if (details.paid) saveInvitation(token)
       setPreview({ token, details })
     })
   }, [runPreview])
@@ -50,7 +50,7 @@ export function Enrollment({ onRefresh }: { onRefresh: () => void | Promise<void
     setJoined(await call<InviteDetails>('invite-redeem', { token }))
     setPreview(null)
     setInput('')
-    saveCheckoutInvite(null)
+    saveInvitation(null)
     setSearch((current) => {
       const next = new URLSearchParams(current)
       next.delete('invite')
@@ -74,13 +74,6 @@ export function Enrollment({ onRefresh }: { onRefresh: () => void | Promise<void
       </Stack>
     </Panel>
   </>
-}
-
-function saveCheckoutInvite(token: string | null) {
-  try {
-    if (token) window.sessionStorage.setItem(inviteStorageKey, token)
-    else window.sessionStorage.removeItem(inviteStorageKey)
-  } catch { /* A learner can still reopen the invitation link. */ }
 }
 
 function EnrollmentConfirmation({ joined }: { joined: InviteDetails }) {

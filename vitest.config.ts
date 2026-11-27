@@ -28,7 +28,18 @@ export default defineConfig({
   },
   test: {
     // Unit tests only; tests/*.spec.ts are Playwright suites run separately.
-    include: ['prerender.test.ts', 'src/**/*.{test,spec}.{ts,tsx}'],
+    include: ['prerender.test.ts', 'tests/unit/*.test.ts', 'src/**/*.{test,spec}.{ts,tsx}'],
     environment: 'node',
+    coverage: {
+      include: ['src/**/*.{ts,tsx}', 'worker.ts', 'prerender.ts', 'build-tools/**/*.ts'],
+      exclude: ['**/*.test.{ts,tsx}', '**/*.d.ts'],
+      reporter: ['text', 'json-summary'],
+      thresholds: {
+        branches: 85,
+        'src/{lib/error-message,review/poll,lib/slide-templates,learner/deck-export,shell/navigation,server/submission-snapshot,server/draft-operations}.ts': {
+          branches: 100,
+        },
+      },
+    },
   },
 })

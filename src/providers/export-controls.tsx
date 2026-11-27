@@ -1,9 +1,8 @@
 import { Alert, Button, Stack } from '@mantine/core'
 import { Download } from 'lucide-react'
 import { useState } from 'react'
-import type { RoomRef } from '../shared'
-import type { SubmissionRef } from './audio-connection'
-import { errorMessage } from './control-errors'
+import type { RoomRef, SubmissionRef } from '../shared'
+import { errorMessage } from '../lib/error-message'
 import { downloadResponse, fileRequest } from './file-client'
 
 export function ReviewedExport({ assignmentId, teamId, submissionId }: SubmissionRef) {

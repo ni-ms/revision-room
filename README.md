@@ -1,0 +1,16 @@
+# Revision Room application
+
+A learner edits a team draft, submits a version, and receives instructor feedback on that version. Follow that workflow through the code in this order.
+
+| Directory or file | Responsibility |
+| --- | --- |
+| `src/pages` and `src/shell` | Start the app, choose a class or assignment, and open the team's room. |
+| `src/learner` | Edit slides, collaborative notes, and planning boards. Submit or export a deck. |
+| `worker.ts` and `src/server` | Route requests, check membership, apply draft operations, and save submission snapshots. |
+| `src/review` | Show the instructor desk, publish feedback, and display learner takeaways. |
+| `src/providers` | Connect email, payments, files, audio, and background jobs. |
+| `src/shared.ts`, `src/lib`, and `src/schemas` | Define shared types, reusable logic, and persisted records. |
+
+Run `npm run validate` to type-check the app and enforce the 85% whole-app branch coverage threshold. The report includes application files that the tests never import. Use `npm run test:unit` during development or `npm run test:coverage` to see the per-file breakdown.
+
+UI tests exercise React components in jsdom. Worker tests use in-memory records and stub external provider calls. The quota and lease tests in `tests/unit` run the ledger’s SQL against SQLite. Run `npm test` for browser smoke and API checks, or `npx deepspace test run all` to include collaboration checks with two usable test accounts.

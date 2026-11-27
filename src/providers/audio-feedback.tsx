@@ -1,9 +1,10 @@
 import { Alert, Button, Group, Stack, Text } from '@mantine/core'
 import { Mic, MicOff } from 'lucide-react'
+import type { SubmissionRef } from '../shared'
 import type { Room } from 'livekit-client'
 import { useEffect, useRef, useState, type RefObject } from 'react'
-import { observeAudioRoom, prepareAudioRoom, type SubmissionRef } from './audio-connection'
-import { errorMessage } from './control-errors'
+import { observeAudioRoom, prepareAudioRoom } from './audio-connection'
+import { errorMessage } from '../lib/error-message'
 
 type AudioStatus = {
   state: 'idle' | 'joining' | 'connected'

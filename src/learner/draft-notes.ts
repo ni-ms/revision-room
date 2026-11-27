@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState } from 'react'
 import { call } from '../client'
 import type { DraftProgress, RoomRef, Slide } from '../shared'
-import { draftMessage } from './draft-records'
+import { errorMessage } from '../lib/error-message'
 import { useCollaborativeText, type NoteState } from './notes'
 
 function noteProgressTarget(previous: DraftProgress | undefined, submissionId: string | undefined, speaker: boolean) {
@@ -50,7 +50,7 @@ export function useDraftNotes({ room, progress, submissionId, onError }: NoteOpt
     const { key, ...params } = target
     const completion = call('draft-progress', { ...room, ...params }).catch((failure: unknown) => {
       if (pendingProgress.current?.key === key) pendingProgress.current = null
-      onError(draftMessage(failure))
+      onError(errorMessage(failure))
     })
     pendingProgress.current = { key, completion }
   }

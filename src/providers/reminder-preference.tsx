@@ -1,7 +1,7 @@
 import { Alert, Button, Stack, Switch } from '@mantine/core'
 import { useEffect, useState } from 'react'
 import { call } from '../client'
-import { errorMessage } from './control-errors'
+import { errorMessage } from '../lib/error-message'
 
 export function ReminderPreference({ classId }: { classId: string }) {
   return <ClassReminderPreference key={classId} classId={classId} />

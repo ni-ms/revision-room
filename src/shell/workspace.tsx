@@ -1,3 +1,4 @@
+import { saveInvitation } from '../lib/saved-invitation'
 import { Loader } from '@mantine/core'
 import { useSearchParams } from 'react-router-dom'
 import { call } from '../client'
@@ -6,7 +7,7 @@ import type { Dashboard } from '../shared'
 import { ClassDetails } from './class-details'
 import { Header, type Account } from './header'
 import { LoadAlert, useActionData } from './load-action'
-import { activeView, inviteKey, links, targetFor, viewSearch, visibleLinks, type ChangeView, type View } from './navigation'
+import { activeView, links, targetFor, viewSearch, visibleLinks, type ChangeView, type View } from './navigation'
 import { TeamRoom } from './team-room'
 
 const loadDashboard = () => call<Dashboard>('dashboard')
@@ -29,7 +30,7 @@ function WorkspaceLayout({ user, dashboard, error, refresh }: {
   const view = activeView(search, dashboard)
   const activeNav = view === 'review' ? 'instructor' : view
   const navigate: ChangeView = (next, ref) => {
-    if (next !== 'class' && search.has('invite')) clearSavedInvitation()
+    if (next !== 'class' && search.has('invite')) saveInvitation(null)
     setSearch((current) => viewSearch(current, next, ref))
     window.scrollTo({ top: 0 })
   }
@@ -44,10 +45,6 @@ function WorkspaceLayout({ user, dashboard, error, refresh }: {
       </main>
     </div>
   </>
-}
-
-function clearSavedInvitation() {
-  try { sessionStorage.removeItem(inviteKey) } catch { /* Storage is optional. */ }
 }
 
 function WorkspaceSidebar({ dashboard, current, navigate }: { dashboard: Dashboard; current: View; navigate: ChangeView }) {

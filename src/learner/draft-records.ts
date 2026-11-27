@@ -1,10 +1,7 @@
 import { useQuery, useRecordContext } from 'deepspace'
-import type { DraftProgress, Slide, Submission } from '../shared'
+import type { Draft, DraftProgress, Feedback, Slide, Submission } from '../shared'
 import type { NoteState } from './notes'
 import type { useSlideEdits } from './draft-save'
-
-export type Draft = { order: string[]; progress: DraftProgress }
-type Feedback = { submissionId: string; text: string; publishedAt: string }
 
 export const progressLabels: Record<DraftProgress, string> = {
   planning: 'Planning',
@@ -15,10 +12,6 @@ export const progressLabels: Record<DraftProgress, string> = {
 
 export function learnerDate(timestamp: string) {
   return new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(timestamp))
-}
-
-export function draftMessage(error: unknown) {
-  return error instanceof Error ? error.message : 'Please try again.'
 }
 
 export function useDraftRecords() {

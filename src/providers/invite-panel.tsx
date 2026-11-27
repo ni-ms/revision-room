@@ -2,7 +2,7 @@ import { Alert, Button, CopyButton, Group, Select, Stack, Text, TextInput } from
 import { useRef, useState } from 'react'
 import { call } from '../client'
 import type { Team } from '../shared'
-import { errorMessage } from './control-errors'
+import { errorMessage } from '../lib/error-message'
 import type { InvitationDelivery } from './mail'
 import { oneTimeProducts } from './products'
 

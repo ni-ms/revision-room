@@ -32,6 +32,8 @@ export interface RoomRef {
   teamId: string
 }
 
+export type SubmissionRef = RoomRef & { submissionId: string }
+
 export interface Workspace {
   assignment: Assignment
   team: Team
@@ -46,6 +48,11 @@ export interface Dashboard {
   assignments: Assignment[]
   instructorClassIds: string[]
   canTeach: boolean
+}
+
+export interface Draft {
+  order: string[]
+  progress: DraftProgress
 }
 
 export interface Slide {
@@ -63,6 +70,14 @@ export interface Submission {
   submittedBy: string
   slides: Slide[]
   teamNotes: string
+}
+
+export type Feedback = {
+  submissionId: string
+  text: string
+  publishedAt: string
+  checklist?: string[]
+  checklistApprovedAt?: string | null
 }
 
 export const scopeFor = (assignmentId: string, teamId: string) => `revision:${assignmentId}:${teamId}`

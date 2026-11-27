@@ -1,9 +1,10 @@
+import type { Feedback, SubmissionRef } from '../shared'
+import { errorMessage } from '../lib/error-message'
 import { Button, Group, Stack, Text, Textarea } from '@mantine/core'
 import { ClipboardCheck, Sparkles } from 'lucide-react'
 import { useEffect, useState, type FormEvent } from 'react'
 import { call } from '../client'
 import { pollReviewData } from './poll'
-import type { Feedback, ReviewRef } from './types'
 import { FormError, Panel, useRequest } from './ui'
 
 type PracticeJob = { status: 'queued' | 'running' | 'ready' | 'failed'; items: string[]; error?: string }
@@ -11,7 +12,7 @@ const jobLabel: Record<PracticeJob['status'], string> = {
   queued: 'Checklist draft queued', running: 'Drafting practice steps…', ready: 'Draft ready for review', failed: 'Checklist generation failed',
 }
 
-export function PracticeChecklist({ refIds, feedback }: { refIds: ReviewRef; feedback: Feedback }) {
+export function PracticeChecklist({ refIds, feedback }: { refIds: SubmissionRef; feedback: Feedback }) {
   const { job, error, refresh } = usePracticeJob(refIds, feedback.publishedAt)
   const approved = Boolean(feedback.checklistApprovedAt)
   const published = feedback.checklist?.join('\n') ?? ''
@@ -25,7 +26,7 @@ export function PracticeChecklist({ refIds, feedback }: { refIds: ReviewRef; fee
   </Panel>
 }
 
-function usePracticeJob({ assignmentId, teamId, submissionId }: ReviewRef, publishedAt: string) {
+function usePracticeJob({ assignmentId, teamId, submissionId }: SubmissionRef, publishedAt: string) {
   const [job, setJob] = useState<PracticeJob | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [revision, setRevision] = useState(0)
@@ -37,7 +38,7 @@ function usePracticeJob({ assignmentId, teamId, submissionId }: ReviewRef, publi
       return jobPending(status) ? 2500 : undefined
     },
     onError: (error) => {
-      setError(error instanceof Error ? error.message : 'Checklist status is unavailable.')
+      setError(errorMessage(error, 'Checklist status is unavailable.'))
       return undefined
     },
   }), [assignmentId, teamId, submissionId, publishedAt, revision])
@@ -49,7 +50,7 @@ function jobPending(job: PracticeJob | null) {
 }
 
 function ChecklistGeneration({ refIds, job, statusError, refresh }: {
-  refIds: ReviewRef
+  refIds: SubmissionRef
   job: PracticeJob | null
   statusError: string | null
   refresh: () => void
@@ -73,7 +74,7 @@ function ChecklistGeneration({ refIds, job, statusError, refresh }: {
 }
 
 function ChecklistApproval({ refIds, approved, published, generated }: {
-  refIds: ReviewRef
+  refIds: SubmissionRef
   approved: boolean
   published: string
   generated?: string

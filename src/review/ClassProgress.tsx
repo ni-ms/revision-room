@@ -1,3 +1,4 @@
+import { errorMessage } from '../lib/error-message'
 import { Badge, Button } from '@mantine/core'
 import { ArrowRight, Users } from 'lucide-react'
 import { useEffect, useState } from 'react'
@@ -36,7 +37,7 @@ function useTeamProgress(assignmentId: string, teamIds: string) {
       return 15_000
     },
     onError: (error) => {
-      const message = error instanceof Error ? error.message : 'Could not load team progress.'
+      const message = errorMessage(error, 'Could not load team progress.')
       setState((current) => ({ ...current, error: message, loading: false }))
       return 15_000
     },

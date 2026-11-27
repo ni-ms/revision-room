@@ -19,3 +19,5 @@ src/modals.tsx
 *.key
 
 .DS_Store
+
+coverage/

@@ -1,3 +1,4 @@
+import { errorMessage } from '../lib/error-message'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { call } from '../client'
 import type { RoomRef, Slide } from '../shared'
@@ -44,7 +45,7 @@ export function useSlideEdits(assignmentId: string, teamId: string) {
     inFlight.current = savePending({ assignmentId, teamId }, pending.current, (id, remaining) => {
       setPreview((current) => clearPreview(current, id, remaining))
     }).catch((failure: unknown) => {
-      setError(failure instanceof Error ? failure.message : 'Your changes could not be saved.')
+      setError(errorMessage(failure, 'Your changes could not be saved.'))
       throw failure
     }).finally(() => {
       inFlight.current = null

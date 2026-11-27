@@ -1,8 +1,6 @@
 import type { RemoteTrack, Room } from 'livekit-client'
 import { call } from '../client'
-import type { RoomRef } from '../shared'
-
-export type SubmissionRef = RoomRef & { submissionId: string }
+import type { SubmissionRef } from '../shared'
 
 type RoomEventType = typeof import('livekit-client').RoomEvent
 

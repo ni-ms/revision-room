@@ -2,7 +2,7 @@ import { Alert, Button, Group, Stack, Text } from '@mantine/core'
 import { useCheckout } from 'deepspace'
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { errorMessage } from './control-errors'
+import { errorMessage } from '../lib/error-message'
 import { oneTimeProducts, type ProductId } from './products'
 
 export function PaidInviteSeat({ productId, token, onClaim }: { productId: ProductId; token: string; onClaim: () => Promise<void> }) {

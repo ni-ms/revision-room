@@ -1,7 +1,7 @@
-import { seedSlides } from '../learner/templates'
-import type { DraftProgress, TemplateId } from '../shared'
+import { seedSlides } from '../lib/slide-templates'
+import type { Draft, DraftProgress, TemplateId } from '../shared'
 import { RequestError } from './domain'
-import type { Draft, DraftCommand, RecordStore } from './room-operations'
+import type { DraftCommand, RecordStore } from './room-operations'
 import { readSnapshot, submitSnapshot } from './submission-snapshot'
 
 function editProgress(progress: DraftProgress): DraftProgress {
@@ -75,30 +75,18 @@ async function updateProgress(store: RecordStore, sql: SqlStorage, input: { prog
   return true
 }
 
-type SlideCommand = Extract<DraftCommand, { operation: 'save' | 'add' | 'remove' | 'reorder' }>
-
-function editSlides(store: RecordStore, draft: Draft, command: SlideCommand) {
+export async function runDraftOperation(store: RecordStore, sql: SqlStorage, command: DraftCommand) {
+  const draft = await store.get<Draft>('drafts', 'draft')
+  if (command.operation === 'initialize-draft') return draft ? true : initializeDraft(store, command.input.template)
+  if (!draft) throw new RequestError('Open this workspace before making changes.', 409)
   switch (command.operation) {
+    case 'progress': return updateProgress(store, sql, command.input)
+    case 'draft-export': return readSnapshot(store, sql, draft)
+    case 'submit': return submitSnapshot(store, sql, draft, command.input)
     case 'save': return saveSlide(store, draft, command.input)
     case 'add': return addSlide(store, draft, command.input.kind)
     case 'remove': return removeSlide(store, draft, command.input.slideId)
     case 'reorder': return reorderSlides(store, draft, command.input.order)
     default: throw new RequestError('Unknown workspace operation.', 404)
   }
-}
-
-function editDraft(store: RecordStore, sql: SqlStorage, draft: Draft, command: Exclude<DraftCommand, { operation: 'initialize-draft' }>) {
-  switch (command.operation) {
-    case 'progress': return updateProgress(store, sql, command.input)
-    case 'draft-export': return readSnapshot(store, sql, draft)
-    case 'submit': return submitSnapshot(store, sql, draft, command.input)
-    default: return editSlides(store, draft, command)
-  }
-}
-
-export async function runDraftOperation(store: RecordStore, sql: SqlStorage, command: DraftCommand) {
-  const draft = await store.get<Draft>('drafts', 'draft')
-  if (command.operation === 'initialize-draft') return draft ? true : initializeDraft(store, command.input.template)
-  if (!draft) throw new RequestError('Open this workspace before making changes.', 409)
-  return editDraft(store, sql, draft, command)
 }

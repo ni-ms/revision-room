@@ -1,5 +1,5 @@
 import type { Slide } from '../shared'
-import { slideTone } from './templates'
+import { slideTone } from '../lib/slide-templates'
 
 function escapeText(text: string): string {
   return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')

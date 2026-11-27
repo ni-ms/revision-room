@@ -3,11 +3,6 @@ import type { records } from './domain'
 
 export type RecordStore = ReturnType<typeof records>
 
-export interface Draft {
-  order: string[]
-  progress: DraftProgress
-}
-
 export interface SubmitDraft {
   requestId: string
   name: string

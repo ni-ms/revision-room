@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { call } from '../client'
 import type { RoomRef, Submission } from '../shared'
-import { draftMessage } from './draft-records'
+import { errorMessage } from '../lib/error-message'
 
 type SubmitOptions = {
   room: RoomRef
@@ -61,7 +61,7 @@ export function useDraftSubmission({ room, storageKey, prepare, onSuccess }: Sub
       setOpen(false)
       onSuccess(result)
     } catch (failure) {
-      setError(draftMessage(failure))
+      setError(errorMessage(failure))
     } finally {
       locked.current = false
       setSubmitting(false)

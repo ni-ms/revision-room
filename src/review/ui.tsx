@@ -1,3 +1,4 @@
+import { errorMessage } from '../lib/error-message'
 import { Alert } from '@mantine/core'
 import { CircleAlert, type LucideIcon } from 'lucide-react'
 import { useCallback, useState, type ReactNode } from 'react'
@@ -34,7 +35,7 @@ export function useRequest() {
     try {
       return await request()
     } catch (error) {
-      setError(error instanceof Error ? error.message : 'The request failed. Try again.')
+      setError(errorMessage(error, 'The request failed. Try again.'))
       return undefined
     } finally {
       setPending(false)

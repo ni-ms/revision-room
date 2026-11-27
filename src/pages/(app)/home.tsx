@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { SignedInWorkspace } from '../../shell/workspace'
 import { Header } from '../../shell/header'
-import { inviteKey } from '../../shell/navigation'
+import { readInvitation, saveInvitation } from '../../lib/saved-invitation'
 import '../../studio.css'
 
 export default function Home() {
@@ -42,7 +42,10 @@ function useInvitation() {
   useEffect(() => {
     const isFirstVisit = !restored.current
     restored.current = true
-    if (invite) { saveInvitation(invite); return }
+    if (invite) {
+      if (/^[a-f0-9]{64}$/.test(invite)) saveInvitation(invite)
+      return
+    }
     if (!isFirstVisit) return
     const saved = readInvitation()
     if (!saved) return
@@ -54,13 +57,4 @@ function useInvitation() {
     }, { replace: true })
   }, [invite, setSearch])
   return invite
-}
-
-function saveInvitation(token: string) {
-  if (!/^[a-f0-9]{64}$/.test(token)) return
-  try { sessionStorage.setItem(inviteKey, token) } catch { /* The URL retains the invitation. */ }
-}
-
-function readInvitation() {
-  try { return sessionStorage.getItem(inviteKey) } catch { return null }
 }

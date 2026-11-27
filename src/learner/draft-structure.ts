@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { call } from '../client'
 import type { RoomRef, Slide } from '../shared'
-import { draftMessage } from './draft-records'
+import { errorMessage } from '../lib/error-message'
 
 type Operation = 'add' | 'remove' | 'order' | 'progress'
 type StructureOptions = {
@@ -22,7 +22,7 @@ export function useDraftStructure({ room, canEdit, flush, onError }: StructureOp
       await flush()
       return await action()
     } catch (failure) {
-      onError(draftMessage(failure))
+      onError(errorMessage(failure))
     } finally {
       setOperation(null)
     }

@@ -1,7 +1,7 @@
 import * as Y from 'yjs'
-import type { Slide, Submission } from '../shared'
+import type { Draft, Slide, Submission } from '../shared'
 import { RequestError } from './domain'
-import type { Draft, RecordStore, SubmitDraft } from './room-operations'
+import type { RecordStore, SubmitDraft } from './room-operations'
 
 function readNotes(sql: SqlStorage, collection: string, id: string, field: string) {
   // SDK 0.44 persists accepted record-bound Yjs updates in this room's SQLite storage.

@@ -14,7 +14,6 @@ export type NavView = typeof links[number]['id']
 export type View = NavView | 'review'
 export type RoomView = Exclude<View, 'instructor' | 'class'>
 export type ChangeView = (view: View, ref?: RoomRef) => void
-export const inviteKey = 'revision-room-invite'
 
 export function learnerClasses(dashboard: Dashboard) {
   const instructorClasses = new Set(dashboard.instructorClassIds)
