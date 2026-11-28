@@ -77,8 +77,8 @@ export const createInvitation: Handler = async (ctx) => {
   const target = team ? `${classroom.title} (${team.name})` : classroom.title
   const delivery = await sendMailOnce(ctx.env, 'invite-email', ctx.userId, recordId, {
     to: invitation.email,
-    subject: `Slide Studio invitation · ${classroom.title.replace(/[\r\n]+/g, ' ')}`.slice(0, 180),
-    text: `You’re invited to ${target} on Slide Studio. Sign in with ${invitation.email} to use this invitation. The link expires in seven days.\n\n${link.href}`,
+    subject: `Revision Room invitation · ${classroom.title.replace(/[\r\n]+/g, ' ')}`.slice(0, 180),
+    text: `You’re invited to ${target} on Revision Room. Sign in with ${invitation.email} to use this invitation. The link expires in seven days.\n\n${link.href}`,
     ...(ctx.email && { reply_to: ctx.email }),
   }).catch(() => ({ delivery: 'unconfirmed' as const, message: 'Email is unavailable. Share this invitation link directly.' }))
   return { link: link.href, ...delivery }

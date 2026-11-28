@@ -8,7 +8,7 @@ export type Account = { id: string; name: string }
 
 export function Header({ user, title }: { user?: Account; title?: string }) {
   return <header className="rr-header">
-    <Link to="/" className="rr-brand"><span className="rr-brand-icon"><Presentation size={19} /></span>Slide Studio</Link>
+    <Link to="/" className="rr-brand"><span className="rr-brand-icon"><Presentation size={19} /></span>Revision Room</Link>
     {title && <div className="rr-breadcrumb"><span>Workspace</span><ChevronRight size={13} /><strong>{title}</strong></div>}
     {user && <AccountMenu user={user} />}
   </header>

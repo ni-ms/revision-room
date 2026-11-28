@@ -5,13 +5,13 @@ import { useSearchParams } from 'react-router-dom'
 import { SignedInWorkspace } from '../../shell/workspace'
 import { Header } from '../../shell/navigation/header'
 import { readInvitation, saveInvitation } from '../../lib/saved-invitation'
-import '../../styles/studio.css'
+import '../../styles/workspace.css'
 
 export default function Home() {
   const { isLoaded, user } = useAuthUser()
   const invite = useInvitation()
-  return <div className="rr-studio" data-testid="dynamic-home">
-    <title>Slide Studio</title>
+  return <div className="rr-workspace" data-testid="dynamic-home">
+    <title>Revision Room</title>
     {!isLoaded && <div className="rr-centered"><Loader aria-label="Loading account" /></div>}
     {isLoaded && !user && <SignIn invite={Boolean(invite)} />}
     {user && <SignedInWorkspace key={user.id} user={{ id: user.id, name: user.fullName || user.firstName || 'Member' }} />}
@@ -25,7 +25,7 @@ function SignIn({ invite }: { invite: boolean }) {
     <main className="rr-centered">
       <Paper className="rr-signed-out" withBorder p="xl" radius="lg">
         <Stack align="start">
-          <h1>{invite ? 'Join your class' : 'Welcome to Slide Studio'}</h1>
+          <h1>{invite ? 'Join your class' : 'Welcome to Revision Room'}</h1>
           <Text c="dimmed">{invite ? 'Sign in with the email address on your invitation.' : 'Sign in to open your classes or set up an assignment.'}</Text>
           <Button onClick={() => setShowAuth(true)}>Sign in with DeepSpace</Button>
         </Stack>

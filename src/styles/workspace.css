@@ -1,4 +1,4 @@
-.rr-studio,
+.rr-workspace,
 .rr-landing {
   --ink: #262035;
   --muted: #5e586d;
@@ -15,7 +15,7 @@
   font-family: Inter, "Avenir Next", system-ui, sans-serif;
 }
 
-:where(.rr-studio, .rr-landing) :where(h1, h2, h3, p) { margin: 0; }
+:where(.rr-workspace, .rr-landing) :where(h1, h2, h3, p) { margin: 0; }
 
 .rr-header {
   min-height: 66px;
@@ -106,7 +106,7 @@
 .rr-landing-content p { margin-top: 1.4rem; max-width: 42ch; color: #e8def7; font-size: clamp(1rem, 1.7vw, 1.3rem); }
 .rr-primary-link { display: inline-flex; align-items: center; gap: 12px; margin-top: 1.7rem; padding: .75rem 1rem; border-radius: 9px; color: #503489; background: #fff; font-weight: 740; text-decoration: none; }
 .rr-primary-link:hover { background: #f3eaff; }
-.rr-studio :focus-visible, .rr-landing :focus-visible { outline: 2px solid #7655e6; outline-offset: 3px; }
+.rr-workspace :focus-visible, .rr-landing :focus-visible { outline: 2px solid #7655e6; outline-offset: 3px; }
 
 @media (max-width: 900px) {
   .rr-app-grid { grid-template-columns: 168px minmax(0, 1fr); }

@@ -47,7 +47,7 @@ With the [Qlty CLI](https://docs.qlty.sh/cli/quickstart) on `PATH`, run
 `qlty smells --all` to inspect duplication and complexity. The Qlty ESLint
 plugin uses the project's `package.json` and lockfile.
 
-## Slide Studio
+## Revision Room
 
 `worker.ts` assembles DeepSpace authentication, team-scoped sockets, server
 operations, and provider jobs. `src/server/domain.ts` checks class ownership and

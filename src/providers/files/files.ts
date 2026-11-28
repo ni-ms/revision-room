@@ -54,7 +54,7 @@ async function authContext(c: Context<AppContext>, params: Record<string, unknow
   if (!auth) throw new RequestError('Sign in to access these files.', 401)
   return {
     userId: auth.userId,
-    name: auth.claims.name ?? 'Slide Studio user',
+    name: auth.claims.name ?? 'Revision Room user',
     email: auth.claims.email,
     params,
     env: c.env,
