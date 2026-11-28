@@ -81,6 +81,14 @@ export async function runDraftOperation(store: RecordStore, sql: SqlStorage, com
     case 'progress': return updateProgress(store, sql, command.input)
     case 'draft-export': return readSnapshot(store, sql, draft)
     case 'submit': return submitSnapshot(store, sql, draft, command.input)
+    default: return editSlides(store, draft, command)
+  }
+}
+
+type SlideEdit = Extract<DraftCommand, { operation: 'save' | 'add' | 'remove' | 'reorder' }>
+
+function editSlides(store: RecordStore, draft: Draft, command: SlideEdit) {
+  switch (command.operation) {
     case 'save': return saveSlide(store, draft, command.input)
     case 'add': return addSlide(store, draft, command.input.kind)
     case 'remove': return removeSlide(store, draft, command.input.slideId)

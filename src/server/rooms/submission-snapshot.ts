@@ -56,8 +56,8 @@ function sameContent(saved: Pick<Submission, 'teamNotes' | 'slides'>, current: S
   return saved.teamNotes === current.teamNotes && saved.slides.length === current.slides.length &&
     current.slides.every((slide, index) => {
       const previous = saved.slides[index]
-      return slide.id === previous.id && slide.kind === previous.kind && slide.title === previous.title &&
-        slide.body === previous.body && slide.speakerNotes === (previous.speakerNotes ?? '')
+      const fields = ['id', 'kind', 'title', 'body'] as const
+      return fields.every(field => slide[field] === previous[field]) && slide.speakerNotes === (previous.speakerNotes ?? '')
     })
 }
 
