@@ -52,12 +52,25 @@ function validateSnapshot(snapshot: Snapshot, expected: SubmitDraft['expectedNot
   }
 }
 
+function sameContent(saved: Pick<Submission, 'teamNotes' | 'slides'>, current: Snapshot) {
+  return saved.teamNotes === current.teamNotes && saved.slides.length === current.slides.length &&
+    current.slides.every((slide, index) => {
+      const previous = saved.slides[index]
+      return slide.id === previous.id && slide.kind === previous.kind && slide.title === previous.title &&
+        slide.body === previous.body && slide.speakerNotes === (previous.speakerNotes ?? '')
+    })
+}
+
 export async function submitSnapshot(store: RecordStore, sql: SqlStorage, draft: Draft, input: SubmitDraft): Promise<Submission> {
   const id = input.requestId
   const saved = await store.get<Omit<Submission, 'id'>>('submissions', id)
-  if (saved) return { id, ...saved }
+  if (saved && !input.matchCurrentDraft) return { id, ...saved }
   const snapshot = await readSnapshot(store, sql, draft)
   validateSnapshot(snapshot, input.expectedNotes)
+  if (saved) {
+    if (sameContent(saved, snapshot)) return { id, ...saved }
+    throw new RequestError('The draft changed after this version was submitted.', 412)
+  }
   const { high } = sql.exec<{ high: number }>('SELECT COALESCE(MAX(col_version), 0) AS high FROM c_submissions').one()
   const data = {
     version: high + 1,

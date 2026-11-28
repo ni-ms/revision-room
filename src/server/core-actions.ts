@@ -85,6 +85,7 @@ const progress = roomRef.extend({
 })
 const submit = roomRef.extend({
   requestId: z.uuid(),
+  matchCurrentDraft: z.boolean().optional(),
   expectedNotes: z.object({
     teamNotes: z.string().max(100_000).optional(),
     speakerNotes: z.record(slideId, z.string().max(12_000)).optional(),

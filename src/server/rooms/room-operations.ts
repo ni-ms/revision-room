@@ -6,6 +6,7 @@ export type RecordStore = ReturnType<typeof records>
 export interface SubmitDraft {
   requestId: string
   name: string
+  matchCurrentDraft?: boolean
   expectedNotes?: { teamNotes?: string; speakerNotes?: Record<string, string> }
 }
 

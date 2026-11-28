@@ -10,7 +10,7 @@ function editProgress(progress: DraftProgress): DraftProgress {
 }
 
 function requireSlide(draft: Draft, id: string) {
-  if (!draft.order.includes(id)) throw new RequestError('This slide is no longer in the deck.', 409)
+  if (!draft.order.includes(id)) throw new RequestError('This slide is no longer in the deck.', 410)
 }
 
 async function initializeDraft(store: RecordStore, template: TemplateId) {

@@ -2,13 +2,14 @@
 import { act, cleanup, renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import * as Y from 'yjs'
+import { ActionError } from '@/app/client'
 import { useCollaborativeText } from '@/learner/draft/notes'
 import { useSlideEdits } from '@/learner/draft/draft-save'
 
 const sdk = vi.hoisted(() => ({ call: vi.fn(), synced: true, canWrite: true }))
 let doc: Y.Doc
 vi.mock('deepspace', () => ({ useYjsField: () => ({ doc, synced: sdk.synced, canWrite: sdk.canWrite }) }))
-vi.mock('@/app/client', () => ({ call: sdk.call }))
+vi.mock(import('@/app/client'), async (original) => ({ ...await original(), call: sdk.call }))
 beforeEach(() => {
   doc = new Y.Doc()
   sdk.synced = true
@@ -87,4 +88,27 @@ it('merges edits typed during a failed save and retries the latest values', asyn
   })
   expect(result.current.preview).toEqual({})
   expect(result.current.error).toBeNull()
+})
+
+it('drops edits to a deleted slide and finishes saving the rest of the deck', async () => {
+  let reject!: (reason: Error) => void
+  sdk.call.mockImplementationOnce(() => new Promise((_resolve, fail) => { reject = fail }))
+    .mockResolvedValue(true)
+  const { result } = renderHook(() => useSlideEdits('work', 'team'))
+  act(() => result.current.edit('a', 'title', 'Original edit'))
+  let saving!: Promise<void>
+  act(() => { saving = result.current.flush() })
+  act(() => {
+    result.current.edit('b', 'title', 'Keep this change')
+    result.current.edit('a', 'body', 'Typed before the deletion arrived')
+  })
+  await act(async () => {
+    reject(new ActionError('Slide removed', 410))
+    await saving
+    await result.current.flush()
+  })
+  expect(sdk.call.mock.calls.map(([, input]) => input.slideId)).toEqual(['a', 'b'])
+  expect(result.current).toMatchObject({ preview: {}, error: null, removedSlide: true })
+  act(() => result.current.dismissRemoval())
+  expect(result.current.removedSlide).toBe(false)
 })

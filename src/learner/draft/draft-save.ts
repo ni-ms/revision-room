@@ -1,6 +1,6 @@
 import { errorMessage } from '../../lib/error-message'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { call } from '../../app/client'
+import { ActionError, call } from '../../app/client'
 import type { RoomRef, Slide } from '../../shared'
 
 type Patch = Partial<Pick<Slide, 'title' | 'body'>>
@@ -13,12 +13,23 @@ function clearPreview(current: Preview, slideId: string, remaining?: Patch) {
   return next
 }
 
-async function savePending(room: RoomRef, pending: Map<string, Patch>, onSaved: (slideId: string, remaining?: Patch) => void) {
+async function savePending(
+  room: RoomRef,
+  pending: Map<string, Patch>,
+  onSaved: (slideId: string, remaining?: Patch) => void,
+  onRemoved: () => void,
+) {
   for (const [slideId, patch] of pending) {
     pending.delete(slideId)
     try {
       await call('draft-slide-save', { ...room, slideId, ...patch })
     } catch (failure) {
+      if (failure instanceof ActionError && failure.status === 410) {
+        pending.delete(slideId)
+        onSaved(slideId)
+        onRemoved()
+        continue
+      }
       pending.set(slideId, { ...patch, ...pending.get(slideId) })
       throw failure
     }
@@ -34,6 +45,8 @@ export function useSlideEdits(assignmentId: string, teamId: string) {
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
+  const [removedSlide, setRemovedSlide] = useState(false)
+
   const flush = useCallback((): Promise<void> => {
     if (timer.current) clearTimeout(timer.current)
     timer.current = null
@@ -44,7 +57,7 @@ export function useSlideEdits(assignmentId: string, teamId: string) {
     setError(null)
     inFlight.current = savePending({ assignmentId, teamId }, pending.current, (id, remaining) => {
       setPreview((current) => clearPreview(current, id, remaining))
-    }).catch((failure: unknown) => {
+    }, () => setRemovedSlide(true)).catch((failure: unknown) => {
       setError(errorMessage(failure, 'Your changes could not be saved.'))
       throw failure
     }).finally(() => {
@@ -65,5 +78,5 @@ export function useSlideEdits(assignmentId: string, teamId: string) {
     void flush().catch(() => undefined)
   }, [flush])
 
-  return { preview, saving, error, edit, flush }
+  return { preview, saving, error, edit, flush, removedSlide, dismissRemoval: () => setRemovedSlide(false) }
 }

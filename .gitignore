@@ -21,3 +21,5 @@ src/modals.tsx
 .DS_Store
 
 coverage/
+
+.idea/

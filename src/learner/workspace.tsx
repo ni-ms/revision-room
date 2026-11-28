@@ -45,6 +45,9 @@ function DraftAlerts({ teamDraft }: { teamDraft: TeamDraft }) {
   return <>
     {notice && <Alert color="teal" withCloseButton onClose={closeNotice}>{notice}</Alert>}
     {error && <Alert color="red" title="Could not update the draft" withCloseButton onClose={closeError}>{error}</Alert>}
+    {edits.removedSlide && <Alert color="yellow" withCloseButton onClose={edits.dismissRemoval}>
+      A slide was removed from the team deck before your changes to it could be saved.
+    </Alert>}
     {edits.error && (
       <Alert color="red" title="Changes are waiting to be saved">
         <Group justify="space-between">

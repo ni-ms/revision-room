@@ -2,6 +2,7 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { beforeEach, expect, it, vi } from 'vitest'
 import * as Y from 'yjs'
+import { ActionError } from '@/app/client'
 import { renderApp } from '../../support/render'
 import { workspace } from '../../support/workspace'
 import LearnerWorkspace from '@/learner/workspace'
@@ -14,7 +15,7 @@ const sdk = vi.hoisted(() => ({
   records: {} as Record<string, { recordId: string; data: object }[]>,
 }))
 const docs = new Map<string, Y.Doc>()
-vi.mock('@/app/client', () => ({ call: sdk.call }))
+vi.mock(import('@/app/client'), async (original) => ({ ...await original(), call: sdk.call }))
 vi.mock('deepspace', () => ({
   useRecordContext: () => ({ ready: sdk.ready }),
   useQuery: (collection: string) => ({ records: sdk.records[collection] ?? [], status: sdk.status }),
@@ -166,4 +167,35 @@ it('shows pending review, scheduled dates and synchronization state for a submit
       fromSubmissionId: 'first',
     }),
   )
+})
+
+it('submits a changed draft with a fresh ID and recovers that attempt after another lost response', async () => {
+  const key = 'revision-room:pending-submission:' + workspace.scopeId + ':' + user.id
+  const oldId = crypto.randomUUID()
+  sessionStorage.setItem(key, oldId)
+  const attempted: string[] = []
+  sdk.call.mockImplementation(async (action, input) => {
+    if (action !== 'submit') return true
+    expect(input.matchCurrentDraft).toBe(true)
+    attempted.push(input.requestId)
+    if (input.requestId === oldId) throw new ActionError('This ID belongs to an older draft.', 412)
+    if (attempted.length === 2) throw new Error('Response lost')
+    return { version: 2 }
+  })
+  const open = () => renderApp(<LearnerWorkspace workspace={workspace} user={user} view="slides" />)
+  const first = open()
+  fireEvent.click(button('Submit for review'))
+  fireEvent.click(button('Submit version'))
+  await screen.findByText('Response lost')
+  const newId = sessionStorage.getItem(key)
+  expect(newId).toBeTruthy()
+  expect(newId).not.toBe(oldId)
+  expect(attempted).toEqual([oldId, newId])
+  first.unmount()
+  open()
+  fireEvent.click(button('Submit for review'))
+  fireEvent.click(button('Submit version'))
+  await screen.findByText('Version 2 was submitted for review.')
+  expect(attempted).toEqual([oldId, newId, newId])
+  expect(sessionStorage.getItem(key)).toBeNull()
 })

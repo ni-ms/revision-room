@@ -16,7 +16,7 @@ export interface ActionContext {
 export type Handler = (ctx: ActionContext) => Promise<unknown>
 
 export class RequestError extends Error {
-  constructor(message: string, readonly status: 400 | 401 | 403 | 404 | 409 | 413 | 429 | 502 | 503 = 400) {
+  constructor(message: string, readonly status: 400 | 401 | 403 | 404 | 409 | 410 | 412 | 413 | 429 | 502 | 503 = 400) {
     super(message)
   }
 }

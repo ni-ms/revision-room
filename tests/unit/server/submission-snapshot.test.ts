@@ -25,8 +25,8 @@ function setup(title = 'First slide') {
     toArray: () => notes.has(key) ? [{ state: notes.get(key) }] : [],
     one: () => ({ high: 3 }),
   }) } as unknown as SqlStorage
-  const submit = (expectedNotes?: SubmitDraft['expectedNotes']) =>
-    submitSnapshot(store, sql, draft, { requestId: 'request', name: 'Learner', expectedNotes })
+  const submit = (expectedNotes?: SubmitDraft['expectedNotes'], matchCurrentDraft = false) =>
+    submitSnapshot(store, sql, draft, { requestId: 'request', name: 'Learner', expectedNotes, matchCurrentDraft })
   return { draft, get, create, update, submit, writeNote }
 }
 
@@ -57,4 +57,24 @@ it.each(['missing slide', 'empty deck', 'blank title', 'team conflict', 'speaker
 it('accepts a submission when only team notes were edited', async () => {
   const room = setup()
   await expect(room.submit({ teamNotes: '' })).resolves.toMatchObject({ slides: [{ speakerNotes: '' }] })
+})
+
+it('recovers the same version only when its contents still match the current draft', async () => {
+  const room = setup()
+  const saved = await room.submit()
+  const slide = saved.slides[0]
+  const match = () => room.submit(undefined, true)
+  room.get.mockResolvedValueOnce({ ...saved, slides: [{ ...slide, speakerNotes: undefined }] })
+  expect(await match()).toMatchObject({ id: saved.id, version: saved.version })
+  for (const changed of [
+    { teamNotes: 'Changed notes' },
+    { slides: [] },
+    ...Object.keys(slide).map(field => ({ slides: [{ ...slide, [field]: 'different' }] })),
+  ]) {
+    room.get.mockResolvedValueOnce({ ...saved, ...changed })
+    await expect(match()).rejects.toMatchObject({ status: 412 })
+  }
+  room.get.mockResolvedValueOnce(saved)
+  await expect(room.submit({ teamNotes: 'Still syncing' }, true)).rejects.toMatchObject({ status: 409 })
+  expect(room.create).toHaveBeenCalledTimes(1)
 })

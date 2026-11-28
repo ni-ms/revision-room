@@ -18,3 +18,5 @@ Run `npm run validate` to type-check the app and enforce the 85% whole-app branc
 Unit tests live under `tests/unit/<feature>/`. The learner, review, and server folders follow the same boundaries as `src/`. Shared fixtures live in `tests/support/`. The three Playwright suites and their runner configuration live directly under `tests/`.
 
 UI tests exercise React components in jsdom. Worker tests use in-memory records and stub external provider calls. The quota and lease tests in `tests/unit/providers/jobs` run the ledger’s SQL against SQLite. Run `npm test` for browser smoke and API checks, or `npx deepspace test run all` to include collaboration checks with two usable test accounts.
+
+The Playwright submission-and-feedback test uses a local class named `Revision Room browser tests`. One of the first two usable SDK test accounts must own the class and the other must be enrolled. The test creates a fresh assignment in that class for each run and checks the saved version from both accounts.

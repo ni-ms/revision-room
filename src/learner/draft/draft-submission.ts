@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { call } from '../../app/client'
+import { ActionError, call } from '../../app/client'
 import type { RoomRef, Submission } from '../../shared'
 import { errorMessage } from '../../lib/error-message'
 
@@ -45,6 +45,24 @@ export function useDraftSubmission({ room, storageKey, prepare, onSuccess }: Sub
     if (!submitting) setOpen(false)
   }
 
+  function send(id: string, expectedNotes: Expectations) {
+    requestId.current = id
+    writePendingRequest(storageKey, id)
+    return call<Submission>('submit', { ...room, requestId: id, expectedNotes, matchCurrentDraft: true })
+  }
+
+  async function submitCurrentDraft(expectedNotes: Expectations) {
+    const pending = requestId.current ?? readPendingRequest(storageKey)
+    if (pending) {
+      try {
+        return await send(pending, expectedNotes)
+      } catch (failure) {
+        if (!(failure instanceof ActionError && failure.status === 412)) throw failure
+      }
+    }
+    return send(crypto.randomUUID(), expectedNotes)
+  }
+
   async function submit(expectedNotes: Expectations) {
     if (locked.current) return
     locked.current = true
@@ -52,10 +70,7 @@ export function useDraftSubmission({ room, storageKey, prepare, onSuccess }: Sub
     setError(undefined)
     try {
       await prepare()
-      const id = requestId.current ?? readPendingRequest(storageKey) ?? crypto.randomUUID()
-      requestId.current = id
-      writePendingRequest(storageKey, id)
-      const result = await call<Submission>('submit', { ...room, requestId: id, expectedNotes })
+      const result = await submitCurrentDraft(expectedNotes)
       requestId.current = null
       writePendingRequest(storageKey, null)
       setOpen(false)
