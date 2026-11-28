@@ -60,8 +60,8 @@ async function sendDueReminders(
     if (!latest?.reminders || !latest.email || latest.role !== 'learner') continue
     const { delivery } = await sendMailOnce(env, 'reminder-email', latest.userId, key, {
       to: latest.email,
-      subject: `Revision Room · Upcoming ${kind}`,
-      text: `${title} has a ${kind} within the next 24 hours. Open Revision Room to see the scheduled time or change your email preferences.\n\n${appUrl}`,
+      subject: `Slide Studio · Upcoming ${kind}`,
+      text: `${title} has a ${kind} within the next 24 hours. Open Slide Studio to see the scheduled time or change your email preferences.\n\n${appUrl}`,
     })
     if (delivery === 'sent' || delivery === 'unconfirmed') tally.attempted++
     if (delivery === 'unconfirmed') tally.unconfirmed++

@@ -13,8 +13,8 @@ test('public landing loads with no auth request or workspace connection', async 
     if (path.startsWith('/ws/')) connections.push(path)
   })
   await page.goto('/')
-  await expect(page.getByRole('heading', { name: 'Take team assignments from first draft to final revision.' })).toBeVisible()
-  await expect(page).toHaveTitle(/Revision Room/)
+  await expect(page.getByRole('heading', { name: 'Design your next slide deck together.' })).toBeVisible()
+  await expect(page).toHaveTitle(/Slide Studio/)
   await expect(page.locator('head meta[name="description"]')).toHaveCount(1)
   await expect(page.locator('head link[rel="canonical"]')).toHaveCount(1)
   expect(connections).toEqual([])
@@ -23,9 +23,9 @@ test('public landing loads with no auth request or workspace connection', async 
 
 test('signed-out visitors can open the workspace sign-in screen', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('link', { name: 'Open Revision Room' }).click()
+  await page.getByRole('link', { name: 'Open Slide Studio' }).click()
   await expect(page).toHaveURL(/\/home$/)
-  await expect(page.getByRole('heading', { name: 'Welcome to Revision Room' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Welcome to Slide Studio' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Sign in with DeepSpace' })).toBeVisible()
 })
 

@@ -11,7 +11,7 @@ export default function Home() {
   const { isLoaded, user } = useAuthUser()
   const invite = useInvitation()
   return <div className="rr-studio" data-testid="dynamic-home">
-    <title>Revision Room</title>
+    <title>Slide Studio</title>
     {!isLoaded && <div className="rr-centered"><Loader aria-label="Loading account" /></div>}
     {isLoaded && !user && <SignIn invite={Boolean(invite)} />}
     {user && <SignedInWorkspace key={user.id} user={{ id: user.id, name: user.fullName || user.firstName || 'Member' }} />}
@@ -25,7 +25,7 @@ function SignIn({ invite }: { invite: boolean }) {
     <main className="rr-centered">
       <Paper className="rr-signed-out" withBorder p="xl" radius="lg">
         <Stack align="start">
-          <h1>{invite ? 'Join your class' : 'Welcome to Revision Room'}</h1>
+          <h1>{invite ? 'Join your class' : 'Welcome to Slide Studio'}</h1>
           <Text c="dimmed">{invite ? 'Sign in with the email address on your invitation.' : 'Sign in to open your classes or set up an assignment.'}</Text>
           <Button onClick={() => setShowAuth(true)}>Sign in with DeepSpace</Button>
         </Stack>

@@ -24,7 +24,7 @@
 declare const __DEEPSPACE_SITE_ORIGIN__: string | undefined
 
 export const seo = {
-  title: 'Revision Room | Collaborative assignments',
+  title: 'Slide Studio | Collaborative slide decks',
   description: 'A workspace for team assignments, collaborative slide decks, instructor feedback, and revision.',
   /** Public origin for canonical URLs, og:url, and the sitemap — no trailing
    *  slash. Replace with the custom domain once one is attached, e.g.

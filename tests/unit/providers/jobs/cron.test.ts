@@ -39,8 +39,8 @@ it('sends upcoming deadlines and sessions, excluding elapsed, missing and distan
   expect(mail.pendingReminders).not.toHaveBeenCalled()
   await runTask('assignment-reminders', app.env)
   expect(mail.sendMailOnce.mock.calls.map((call) => call[4].subject)).toEqual([
-    'Revision Room · Upcoming deadline',
-    'Revision Room · Upcoming session',
+    'Slide Studio · Upcoming deadline',
+    'Slide Studio · Upcoming session',
   ])
   mail.sendMailOnce.mockClear()
   app.assignment.dueAt = new Date(Date.now() + day + 1).toISOString()

@@ -1,4 +1,4 @@
-# Revision Room application
+# Slide Studio application
 
 A learner edits a team draft, submits a version, and receives instructor feedback on that version. Follow that workflow through the code in this order.
 

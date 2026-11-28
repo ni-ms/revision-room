@@ -1,15 +1,15 @@
 export const oneTimeProducts = [
   {
     productId: 'workshop-seat',
-    name: 'Revision Room workshop seat',
+    name: 'Slide Studio workshop seat',
     amountCents: 2500,
-    description: 'A seat for the invited learner in a Revision Room workshop.',
+    description: 'A seat for the invited learner in a Slide Studio workshop.',
   },
   {
     productId: 'tutoring-seat',
-    name: 'Revision Room tutoring seat',
+    name: 'Slide Studio tutoring seat',
     amountCents: 3500,
-    description: 'A seat for the invited learner in a Revision Room tutoring session.',
+    description: 'A seat for the invited learner in a Slide Studio tutoring session.',
   },
 ] as const
 

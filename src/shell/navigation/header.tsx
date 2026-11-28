@@ -1,6 +1,6 @@
 import { Avatar, Menu } from '@mantine/core'
 import { signOut } from 'deepspace'
-import { ChevronRight, GraduationCap, LogOut } from 'lucide-react'
+import { ChevronRight, Presentation, LogOut } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 
@@ -8,7 +8,7 @@ export type Account = { id: string; name: string }
 
 export function Header({ user, title }: { user?: Account; title?: string }) {
   return <header className="rr-header">
-    <Link to="/" className="rr-brand"><span className="rr-brand-icon"><GraduationCap size={19} /></span>Revision Room</Link>
+    <Link to="/" className="rr-brand"><span className="rr-brand-icon"><Presentation size={19} /></span>Slide Studio</Link>
     {title && <div className="rr-breadcrumb"><span>Workspace</span><ChevronRight size={13} /><strong>{title}</strong></div>}
     {user && <AccountMenu user={user} />}
   </header>

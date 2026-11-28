@@ -30,7 +30,7 @@ async function validatedCheckout(c: Context<AppContext>, auth: VerifyResult) {
   const returnUrl = new URL(input.returnUrl)
   const cancelUrl = new URL(input.cancelUrl)
   if (returnUrl.origin !== origin || cancelUrl.origin !== origin) {
-    throw new RequestError('Return to Revision Room to start checkout.')
+    throw new RequestError('Return to Slide Studio to start checkout.')
   }
   const token = returnUrl.searchParams.get('invite')
   if (!token || !/^[a-f0-9]{64}$/.test(token)) throw new RequestError('Open your paid invitation before starting checkout.', 403)
