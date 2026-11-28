@@ -18,6 +18,8 @@ const templates: Record<TemplateId, Array<Omit<Slide, 'id'>>> = {
   ],
 }
 
+export const slideKinds = ['content', ...Object.values(templates).flat().map(slide => slide.kind)]
+
 export function seedSlides(template: TemplateId): Array<Omit<Slide, 'id'>> {
   return templates[template].map((slide) => ({ ...slide }))
 }

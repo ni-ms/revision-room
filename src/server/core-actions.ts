@@ -1,3 +1,4 @@
+import { slideKinds } from '../lib/slide-templates'
 import { z } from 'zod'
 import { inviteId, type Invitation } from '../providers/enrollment/invitations'
 import { verifyProductEntitlement } from '../providers/actions'
@@ -74,8 +75,8 @@ async function handleInvitation(ctx: ActionContext, redeem: boolean) {
 }
 
 const slideId = z.string().regex(/^(?:seed-[1-9][0-9]*|[0-9a-f-]{36})$/i)
-const save = roomRef.extend({ slideId, title: z.string().max(200).optional(), body: z.string().max(12_000).optional() })
-  .refine((input) => input.title !== undefined || input.body !== undefined, 'Enter a slide title or content.')
+const save = roomRef.extend({ slideId, kind: z.enum(slideKinds).optional(), title: z.string().max(200).optional(), body: z.string().max(12_000).optional() })
+  .refine((input) => input.title !== undefined || input.body !== undefined || input.kind !== undefined, 'Choose a slide type or enter slide text.')
 const add = roomRef.extend({ kind: z.string().regex(/^[a-z][a-z0-9-]{0,39}$/).optional() })
 const remove = roomRef.extend({ slideId })
 const reorder = roomRef.extend({ order: z.array(slideId).min(1).max(40) })

@@ -23,13 +23,11 @@ async function initializeDraft(store: RecordStore, template: TemplateId) {
   return true
 }
 
-async function saveSlide(store: RecordStore, draft: Draft, input: { slideId: string; title?: string; body?: string }) {
-  const { slideId, title, body } = input
+async function saveSlide(store: RecordStore, draft: Draft, input: Extract<DraftCommand, { operation: 'save' }>['input']) {
+  const { slideId, kind, title, body } = input
   requireSlide(draft, slideId)
-  const patch: { title?: string; body?: string } = {}
-  if (title !== undefined) patch.title = title
-  if (body !== undefined) patch.body = body
-  await store.update('slides', slideId, patch)
+  // Action inputs also contain the room reference. Only persist slide fields.
+  await store.update('slides', slideId, { kind, title, body })
   const progress = editProgress(draft.progress)
   if (progress !== draft.progress) await store.update('drafts', 'draft', { progress })
   return true

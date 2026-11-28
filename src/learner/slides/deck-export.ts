@@ -20,6 +20,7 @@ export function deckHtml(slides: Slide[], assignmentTitle: string, version?: num
     'h1{font-size:1.25rem;margin:0 0 1.5rem}h1 span{font-weight:400}section{box-sizing:border-box;min-height:25rem;' +
     'padding:clamp(1.25rem,5vw,3rem);margin-bottom:1.5rem;border-radius:1rem;background:#e2d8f8;border:1px solid #cabce3}' +
     '.evidence{background:#d9ebdf;border-color:#b1cabb}.recommendation{background:#f9e8d0;border-color:#e1c49a}' +
+    '.evidence>p{border-inline-start:4px solid #4d8669;padding-inline-start:1em}.recommendation>p{background:#fff7e9;padding:.6em .85em;border-radius:.3em}' +
     'small,summary{font-weight:700}small{text-transform:uppercase;letter-spacing:.08em}' +
     'h2{font-size:clamp(2rem,7vw,4rem);line-height:1.04;margin:1rem 0}p{white-space:pre-wrap;line-height:1.5}' +
     'h1,h2,p{overflow-wrap:anywhere}details{margin-top:1.5rem}summary{cursor:pointer}' +

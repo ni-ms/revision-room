@@ -30,6 +30,8 @@
 .school-slide .slide-label { margin-bottom: 3cqw; font-size: 2.9cqw; line-height: 1; font-weight: 790; letter-spacing: .095em; text-transform: uppercase; }
 .school-slide h2 { font-size: var(--rr-slide-title-size, 7.8cqw); line-height: 1.02; font-weight: 820; margin: 0; letter-spacing: -.055em; overflow-wrap: anywhere; }
 .school-slide p { margin: 3cqw 0 0; font-size: var(--rr-slide-body-size, 3.05cqw); line-height: 1.34; font-weight: 570; white-space: pre-line; overflow-wrap: anywhere; }
+.school-slide--evidence p { border-inline-start: .65cqw solid #4d8669; padding-inline-start: 3cqw; }
+.school-slide--recommendation p { background: #fff7e9; padding: 1.8cqw 2.6cqw; border-radius: 1cqw; }
 .school-slide--claim h2, .school-slide--claim p { max-width: 78%; }
 .slide-decoration { position: absolute; z-index: -1; right: -3%; bottom: -21%; width: 43%; aspect-ratio: 1; border-radius: 50%; border: 2cqw solid #8d70c146; background: #aa90d221; transform: rotate(-25deg); }
 .slide-decoration i { position: absolute; display: block; width: 64%; height: 64%; border: 1.7cqw solid #9977c84a; border-radius: 50%; inset: 18%; }

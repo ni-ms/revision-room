@@ -109,6 +109,7 @@ export function PresentDeck({ slides }: { slides: SlideData[] }) {
       }}
     >
       <Slide slide={active} />
+      {active.speakerNotes && <details key={active.id}><summary>Speaker notes</summary><p className="recap-copy">{active.speakerNotes}</p></details>}
       <div className="present-controls">
         <ActionIcon variant="default" aria-label="Previous slide" disabled={position === 0} onClick={() => setIndex(position - 1)}><ChevronLeft size={18} /></ActionIcon>
         <Badge variant="light">Slide {position + 1} of {slides.length}</Badge>

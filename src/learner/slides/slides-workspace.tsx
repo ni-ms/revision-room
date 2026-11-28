@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { ActionIcon, Alert, Button, Group, Loader, Modal, Stack, Text, Textarea, TextInput } from '@mantine/core'
+import { ActionIcon, Alert, Button, Group, Loader, Modal, NativeSelect, Stack, Text, Textarea, TextInput } from '@mantine/core'
 import { ArrowDown, ArrowUp, CloudCheck, Plus, Trash2 } from 'lucide-react'
 import type { Slide } from '../../shared'
+import { slideKinds } from '../../lib/slide-templates'
 import { DeckViewer, PresentDeck } from './deck'
 import { SubmissionPanel } from './submission-panel'
 import type { TeamDraft } from '../draft/team-draft'
@@ -18,6 +19,9 @@ function SlideFields({ teamDraft, active }: { teamDraft: TeamDraft; active: Slid
   const { notes, edits, editing } = teamDraft
   const speaker = notes.speakers[active.id]
   return <>
+    <NativeSelect label="Slide type" value={active.kind} disabled={!editing}
+      data={[...new Set([...slideKinds, active.kind])].map(value => ({ value, label: value === 'content' ? 'Content' : value }))}
+      onChange={event => edits.edit(active.id, 'kind', event.currentTarget.value)} />
     <TextInput label="Slide title" value={active.title} disabled={!editing} maxLength={64} onChange={(event) => edits.edit(active.id, 'title', event.currentTarget.value)} />
     <Textarea label="Main points" value={active.body} disabled={!editing} maxLength={220} minRows={2} autosize onChange={(event) => edits.edit(active.id, 'body', event.currentTarget.value)} />
     <Textarea

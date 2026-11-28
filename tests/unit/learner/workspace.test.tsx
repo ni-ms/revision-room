@@ -55,6 +55,7 @@ it('edits shared notes, saves a slide before submission, and retries the same ve
   fireEvent.click(button('Open team slides'))
   await screen.findByLabelText('Slide title')
   await waitFor(() => expect((screen.getByLabelText('Slide title') as HTMLInputElement).disabled).toBe(false))
+  fireEvent.change(screen.getByLabelText('Slide type'), { target: { value: 'Plan' } })
   fireEvent.change(screen.getByLabelText('Slide title'), { target: { value: 'Revised title' } })
   fireEvent.change(screen.getByLabelText('Speaker notes'), { target: { value: 'Introduce the claim' } })
   fireEvent.click(button('Submit for review'))
@@ -74,6 +75,7 @@ it('edits shared notes, saves a slide before submission, and retries the same ve
     assignmentId: 'work',
     teamId: 'team',
     slideId: 'a',
+    kind: 'Plan',
     title: 'Revised title',
   })
   sdk.call.mockResolvedValueOnce({ version: 1 })

@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { ActionError, call } from '../../app/client'
 import type { RoomRef, Slide } from '../../shared'
 
-type Patch = Partial<Pick<Slide, 'title' | 'body'>>
+type Patch = Partial<Pick<Slide, 'title' | 'body' | 'kind'>>
 type Preview = Record<string, Patch>
 
 function clearPreview(current: Preview, slideId: string, remaining?: Patch) {

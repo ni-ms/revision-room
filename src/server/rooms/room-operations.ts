@@ -20,7 +20,7 @@ export interface EnrollLearner {
 interface RoomInputs {
   'initialize-draft': { template: TemplateId }
   'draft-export': Record<string, never>
-  save: { slideId: string; title?: string; body?: string }
+  save: { slideId: string; kind?: string; title?: string; body?: string }
   add: { kind?: string }
   remove: { slideId: string }
   reorder: { order: string[] }
